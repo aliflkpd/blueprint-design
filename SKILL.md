@@ -1,6 +1,6 @@
 ---
 name: blueprint-design
-description: Use whenever the user is designing a product or feature from zero and needs a systematic way to generate hypotheses, converge them into concrete prototypes, and validate which ones the business actually needs, not only for a case study or take-home assignment (though those still trigger it too, as a compressed instance of the same process). Trigger this any time the user shares a design brief, a case study document, a take-home design test, or asks to work through personas, HMW (How Might We) statements, problem framing, prioritization (P0-P3), success metrics, a PRD or product requirements document, functional and non-functional requirements, acceptance criteria, or a design decision log, even if they don't explicitly ask for a "process" or "methodology." Also use when the user wants to keep a living decision document alongside a FigJam board while designing, wants HMWs or pain points validated for gaps before moving to user flow, wants to generate multiple solution hypotheses before committing to one, wants solution concepts turned into written requirements before any screen work starts, needs to settle a design system (adopt an existing one, build a new one, or get a recommendation) before hi-fi begins, needs to prep decisions or prototypes for a real stakeholder discussion and validation, or is deciding on UI interaction patterns and should ground the decision in real references (Mobbin flow and screen search, Lazyweb, WebSearch) instead of guessing from memory. Push toward this skill even for what looks like "just a quick brainstorm" on a design brief, since good product design is judged on process rigor and validated reasoning, not just final screens. Keep using it through hi-fi execution and the final presentation or stakeholder deck: auditing whether the UI's terminology reads like the real domain (institutional vs retail), reversing decisions that no longer serve the core job, and producing a cohesive, non-AI-slop deliverable that traces every slide back to a requirement or a validated decision.
+description: Use whenever the user is designing a product or feature from zero and needs a systematic way to generate hypotheses, converge them into concrete prototypes, and validate which ones the business actually needs, not only for a case study or take-home assignment (though those still trigger it too, as a compressed instance of the same process). Trigger this any time the user shares a design brief, a case study document, a take-home design test, or asks to work through personas, HMW (How Might We) statements, problem framing, prioritization (P0-P3), success metrics, a PRD or product requirements document, functional and non-functional requirements, acceptance criteria, or a design decision log, even if they don't explicitly ask for a "process" or "methodology." Also use when the user wants to keep a living decision document alongside a FigJam board while designing, wants success metrics defined before ideation starts, wants HMWs or pain points validated for gaps before moving on, wants to generate multiple solution hypotheses before committing to one, wants solution concepts turned into written requirements before any screen work starts, needs to settle a design system (adopt an existing one, build a new one, or get a recommendation) before hi-fi begins, needs to prep decisions or prototypes for a real stakeholder discussion and validation, or is deciding on UI interaction patterns and should ground the decision in real references (Mobbin flow and screen search, Lazyweb, WebSearch) instead of guessing from memory. Push toward this skill even for what looks like "just a quick brainstorm" on a design brief, since good product design is judged on process rigor and validated reasoning, not just final screens. Keep using it through hi-fi execution and the final presentation or stakeholder deck: auditing whether the UI's terminology reads like the real domain (professional vs consumer), reversing decisions that no longer serve the core job, and producing a cohesive, non-AI-slop deliverable that traces every slide back to a requirement or a validated decision.
 ---
 
 # Blueprint Design
@@ -9,44 +9,60 @@ A step-by-step method for designing a product from zero: generate hypotheses, co
 
 The core idea: **good product design is judged on the visible thinking, not just the final screens, whether the judge is a stakeholder deciding what to fund or a grader scoring an assignment.** Every phase below produces something that decision-maker can see evidence of: a documented assumption, a traceable HMW, a real reference, a resolved-with-reasoning decision, a hypothesis that survived (or didn't survive) scrutiny.
 
-A blueprint isn't the building. It's what makes the building sound enough to actually construct. This method covers the reasoning and documentation work (assumptions, research, HMW, personas, prioritization, solution concepts, references, flow) that generates and narrows down hypotheses before committing real design or engineering effort to one, but it exists to produce a solid foundation for the real design work that follows: the actual hi-fi screens and the deliverable used to align stakeholders (or satisfy a grading rubric). Don't treat Phase 9 (the PRD) or Phase 11 (user flow) as the finish line. The blueprint feeds three more phases that matter just as much: Phase 12 (settling the design system), Phase 13 (hi-fi execution, then a domain-authenticity audit) and Phase 14 (the deck, presented to stakeholders). Carry the same traceability all the way through, every screen and every slide should still be answerable with "because of X assumption / Y reference / Z priority / this is what stakeholders validated," not just "it looked right."
+A blueprint isn't the building. It's what makes the building sound enough to actually construct. This method covers the reasoning and documentation work (assumptions, research, personas, metrics, HMW, prioritization, solution concepts, references) that generates and narrows down hypotheses before committing real design or engineering effort to one, but it exists to produce a solid foundation for the real design work that follows. Don't treat Phase 10 (the PRD) or Phase 12 (user flow) as the finish line. The blueprint feeds three more phases that matter just as much: Phase 13 (settling the design system), Phase 14 (hi-fi execution, then a domain-authenticity audit) and Phase 15 (the deck, presented to stakeholders). Carry the same traceability all the way through, every screen and every slide should still be answerable with "because of X assumption / Y reference / Z priority / this is what stakeholders validated," not just "it looked right."
 
 Do not skip to screens before the earlier phases are done. Every phase here exists because skipping it caused a real problem in practice (see the "why" under each one).
+
+## The order, at a glance
+
+The sequence matters more than any single phase, and two orderings in it are non-obvious:
+
+1. **Personas come before success metrics**, because you can't say what "better" means until you know whose job you're improving.
+2. **Success metrics come before HMW**, because metrics are what let you reject an HMW. Ideating first and measuring later means every HMW looks equally valid, and the priority pass in Phase 7 has nothing to sort against. This matches standard practice: the Define stage produces problem statement, metrics, and constraints together, and all of it lands before ideation.
+
+```
+brief → problems → personas → metrics → HMW → priority → solution concepts
+  → reference scan 1 (flows then screens) → PRD
+  → reference scan 2 (pages per requirement) → user flow → design system → hi-fi → deck
+```
 
 ## The artifacts you maintain in parallel
 
 1. **A living markdown decision document** (e.g. `<project-name>.md` in the working directory). Update it immediately after every decision, not in a batch at the end. It should read as a chronological record of what was decided, why, and what's still open, not a polished summary. If the user later says "wait, are we sure about X," this file is what lets you answer without re-deriving everything.
 2. **A FigJam board** that visually documents the same decisions, built up section by section as the process below progresses. Business stakeholders (and case study graders) respond to seeing structured visual thinking, not just a wall of text.
-
-3. **The PRD** (Phase 9), which arrives later than the other two but then becomes the reference the screens are built and audited against. The living doc records why a decision was made, the PRD records what must therefore be true of the product.
+3. **The PRD** (Phase 10), which arrives later than the other two but then becomes the reference the screens are built and audited against. The living doc records why a decision was made, the PRD records what must therefore be true of the product.
 
 Keep them in sync. When a decision changes (see "Reopening decisions" below), update all of them immediately, don't let one drift stale.
 
 ### The tool split
 
-**Everything that is thinking lives in FigJam. Only screens live in Figma.**
+**The board is for thinking. The PRD is a specification. The design file is for construction.**
 
-FigJam holds the foundations, the problems, HMWs, personas, metrics, solution concepts, references, the PRD, and the user flow. Figma Design holds the design system and the hi-fi screens, plus a small component kit file if you need one (see Phase 9), and nothing else. Figma Slides holds the deck.
+1. **FigJam** holds the foundations, problems, personas, metrics, HMWs, solution concepts, references, and the user flow.
+2. **The PRD** lives in Figma or Google Docs, not in FigJam. Figma when it needs to read alongside the screens; Google Docs when the readers are product or engineering, since it is easier to comment on and version there.
+3. **Figma Design** holds the design system and the hi-fi screens, and nothing else.
+4. **Figma Slides** holds the deck.
 
-The reason is that the board is the process artifact. Someone should be able to open one file and see the entire chain of reasoning without hunting across tools, and the design file should stay clean enough that "here are the screens" means exactly that.
+The reason for keeping the PRD off the board: a board is where things are still being argued, and a specification is the opposite of that. Mixing them makes it unclear which parts are settled.
 
 ### Naming
 
 Name things twice, not once, because you need a filename long before you know what the product is.
 
 1. **Working name, at Phase 1.** Deliberately boring and descriptive, domain plus function ("Multi Asset Position Monitor"). Nobody gets attached to it, which is the point. Use it in every filename immediately so nothing is ever left as "Untitled".
-2. **Real product name, right after Phase 9.** The PRD is the first point where you actually know who uses this, what job it does, and what's out of scope, so before that you'd be naming a hypothesis. Do it *before* Phase 13, because the name appears in headers, empty states, and exports, and retrofitting it into finished screens is pure rework. Record the rename as a superseded decision like any other, then do it in one pass across every file.
+2. **Real product name, right after Phase 10.** The PRD is the first point where you actually know who uses this, what job it does, and what's out of scope, so before that you'd be naming a hypothesis. Do it *before* Phase 14, because the name appears in headers, empty states, and exports, and retrofitting it into finished screens is pure rework. Record the rename as a superseded decision like any other, then do it in one pass across every file.
 
 File naming uses numbered prefixes so files and pages sort in process order rather than alphabetically, and the deck is named for its audience rather than generically:
 
 | Artifact | Name |
 |---|---|
 | FigJam | `<Product> 01 Discovery` |
-| Figma Design | `<Product> 02 Screens` (holds the design system and the screens) |
-| Figma Slides | `<Product> 03 Stakeholder Deck`, or `03 Case Study` when the audience is a grader |
+| PRD | `<Product> 02 PRD` (Figma file or Google Doc) |
+| Figma Design | `<Product> 03 Screens` (holds the design system and the screens) |
+| Figma Slides | `<Product> 04 Stakeholder Deck`, or `04 Case Study` when the audience is a grader |
 | Living doc | `<product>.md`, kebab-case |
 
-Same logic inside each file. FigJam sections run `01 Problems`, `02 HMW`, `03 Personas`, `04 Metrics`, `05 Solution Concepts`, `06 References`, `07 PRD`, `08 User Flow`. Figma pages run `01 Foundations`, `02 Components`, `03 Screens`, `04 Exports`.
+Same logic inside each file. FigJam sections run `01 Problems`, `02 Personas`, `03 Metrics`, `04 HMW`, `05 Solution Concepts`, `06 References`, `07 User Flow`. Figma pages run `01 Foundations`, `02 Components`, `03 Screens`, `04 Exports`.
 
 ## Phase 0: Understand the brief, in the user's terms
 
@@ -54,7 +70,7 @@ Read the brief fully before asking anything. If the user says they're not from t
 
 ## Phase 1: Lock explicit assumptions before designing anything
 
-Case studies are full of gaps: things the brief doesn't specify (data sources, scope boundaries, currencies, refresh rates, platform, fee structures, whatever the domain calls for). The instinct is to silently fill these gaps with a plausible guess. Don't. Each gap is a real decision point, and the case study is partly evaluating whether you can identify and reason through them, not whether you can guess what a grader intended.
+Briefs are full of gaps: things they don't specify (data sources, scope boundaries, currencies, refresh rates, platform, fee structures, whatever the domain calls for). The instinct is to silently fill these gaps with a plausible guess. Don't. Each gap is a real decision point, and you are partly being evaluated on whether you can identify and reason through them, not on whether you guessed what the author intended.
 
 For each gap:
 1. State what the brief actually says (quote it if it helps).
@@ -70,45 +86,74 @@ If an assumption involves a number or an industry-standard pattern (fee rates, r
 
 Platform (mobile vs. desktop vs. web), format, language, deliverable type: these are exactly the kind of thing that feels obvious until it isn't. If the brief doesn't state it and the user hasn't said it, ask directly rather than picking the more common default and hoping. Getting this wrong late (after references, flows, or interaction patterns have been built around the wrong assumption) means real rework, not just a footnote. When it does change mid-process, see "Reopening decisions" below rather than pretending nothing built on the old assumption.
 
-## Phase 3: Problem framing, then How Might We (HMW)
+## Phase 3: Problem framing
 
-1. Write out the concrete, numbered list of problems the brief describes, in the brief's or deliverable's required language (translate if the working conversation is in a different language than the deliverable needs to be).
-2. Convert problems into HMW statements: "How might we [verb] ... without [tradeoff]?" Group them by theme once you have a reasonable number (5-10 is normal for a scoped feature).
-3. Do not treat HMW generation as the finish line. It's divergent output, not a decision.
+Write out the concrete, numbered list of problems the brief describes, in the brief's or deliverable's required language (translate if the working conversation is in a different language than the deliverable needs to be).
 
-## Phase 4: Personas grounded in the brief, validated against problems
+Number them, because every persona pain point, metric, HMW, requirement, and slide from here on points back to one of these numbers. An artifact that traces to no numbered problem is either a gap in this list or something you brought in from outside the brief, and both are worth knowing.
+
+Separate what the brief actually states from what you are inferring. Inferred problems are allowed, they just get labelled as inferred so nobody mistakes them for requirements later.
+
+## Phase 4: Personas grounded in the brief
 
 Build personas only from what the brief actually tells you about the users (role, goals, context) plus reasonable, clearly-labeled illustrative detail (a name, a specific scenario) for readability. Each persona needs concrete pain points, phrased as first-person frustrations, not restated feature requests.
 
-**Then run a coverage check**: does every HMW trace back to a real pain point and a numbered problem? Does every pain point have an HMW addressing it? Do this explicitly, out loud, as a checklist. In practice this always surfaces 2-4 gaps: pain points nobody wrote an HMW for, or HMWs that don't map to any stated problem. Close each gap with a new, specific HMW rather than stretching an existing one to cover it.
+Personas come before metrics for a reason: a metric is a claim about someone's job getting better. Without a persona you end up measuring things the business likes rather than things a user would notice.
 
-For gaps involving something that looks like a "nice to have," check whether the domain has a harder, more serious real-world justification before writing it off as polish (e.g. an "operator notices unusual account activity" feature can be reframed from "helpful dashboard convenience" to "risk management and compliance function" once you consider what a real operator in that industry is actually accountable for). This reframing changes how much weight the feature deserves in the final deck without changing what it does.
+For pain points that look like a "nice to have," check whether the domain has a harder, more serious real-world justification before writing it off as polish (e.g. an "operator notices unusual account activity" feature can be reframed from "helpful dashboard convenience" to "risk management and compliance function" once you consider what a real operator in that industry is actually accountable for). This reframing changes how much weight the feature deserves later without changing what it does.
 
-## Phase 5: Prioritize (P0 to P3), don't treat every HMW as equal
+## Phase 5: Success metrics, before any ideation
 
-Case studies almost always have a slide/page/time budget that can't cover everything with equal depth. Sort every HMW into:
+This is where you decide what "better" means, and it happens before HMW on purpose. Ideate first and every HMW looks valid, because there is nothing to reject it with. The Define stage of standard practice bundles problem statement, metrics, and constraints, and all of it lands before ideation.
+
+1. Brainstorm freely first, tracing each candidate metric back to a numbered problem from Phase 3 and a persona pain point from Phase 4. A metric that traces to neither is not a metric, it's a habit.
+2. Then curate: pick 3-5 primary metrics to headline, and keep the rest as supporting detail. A long list of equally-weighted metrics reads as unfocused to a stakeholder audience.
+3. Use a named framework if it helps justify the cut (North Star Metric, HEART) rather than just asserting "these are the important ones."
+
+Record the primary metrics in the living doc before writing a single HMW. They are the filter for the next phase.
+
+## Phase 6: How Might We, then a coverage check
+
+Now generate HMW statements, as many as you can, deliberately across different themes rather than five variations of one idea.
+
+1. Format: "How might we [verb] ... without [tradeoff]?" The "without" half is the design constraint. Drop it and the question answers itself badly.
+2. Group them by theme once you have a reasonable number (5-10 is normal for a scoped feature, more is fine at this stage).
+3. HMW is divergent output. Not a decision, not an answer.
+
+**Then run the coverage check, three ways**, explicitly, out loud, as a checklist:
+
+1. Every HMW traces back to a persona pain point and a numbered problem.
+2. Every pain point has an HMW addressing it.
+3. Every HMW moves at least one of the primary metrics from Phase 5. One that moves nothing is a candidate for the bin, and this third direction only exists because metrics now come first.
+
+In practice this surfaces 2-4 gaps every time: pain points nobody wrote an HMW for, HMWs that map to no stated problem, or HMWs that turn out to move no metric. Close each gap with a new, specific HMW rather than stretching an existing one to cover it.
+
+## Phase 7: Prioritize (P0 to P3), don't treat every HMW as equal
+
+Every project has a slide, page, or time budget that can't cover everything with equal depth. Sort every HMW into:
+
 - **P0, critical**: directly, explicitly required by the brief's stated requirements. The deliverable fails without these.
 - **P1, high**: not verbatim in the brief, but the narrative is incomplete or unconvincing without them.
-- **P2, medium**: refinement and polish. Valuable, not a grading factor.
+- **P2, medium**: refinement and polish. Valuable, not a deciding factor.
 - **P3, low**: a small interaction detail, mention briefly, doesn't need dedicated space.
 
-Write down the reasoning per item, not just the label. When you later decide what makes it into the final deliverable, P0+P1 drives the core content, P2 becomes secondary detail, P3 gets a one-line mention at most.
+Write down the reasoning per item, not just the label. Because metrics already exist, the strongest reasoning available here is "this one moves a primary metric and that one doesn't," which is a far better argument than a feeling about importance.
 
-## Phase 6: Converge HMWs into concrete Solution Concepts before the PRD
+## Phase 8: Converge HMWs into concrete Solution Concepts
 
-This is the step that's easiest to skip and most costly to skip. HMWs are questions. Success metrics are how you'd measure. Neither is an answer. Before building a user flow, explicitly answer each P0/P1 HMW with one concrete mechanism, then group the answers by function (not by which HMW they came from) into a solution affinity map.
+This is the step that's easiest to skip and most costly to skip. HMWs are questions, metrics are how you'd measure. Neither is an answer. Explicitly answer each P0 and P1 HMW with one concrete mechanism, then group the answers **by function** (not by which HMW they came from) into a solution affinity map.
 
 Watch for one mechanism answering multiple HMWs (e.g. one "expandable detail" component satisfying three different trust-building questions at once). That's worth calling out explicitly in the deliverable. It reads as an efficient, deliberate design decision rather than three unrelated features.
 
-Generate more than one candidate mechanism per HMW where the space allows it. Don't narrow here, the narrowing happens in Phase 9 where writing the requirement forces the choice and records the rejects. This phase's job is to have options worth choosing between.
+Generate more than one candidate mechanism per HMW where the space allows it. Don't narrow here, the narrowing happens in Phase 10 where writing the requirement forces the choice and records the rejects. This phase's job is to have options worth choosing between.
 
-## Phase 7: First reference scan, flows then screens
+## Phase 9: First reference scan, flows then screens
 
 Never decide how something should look or behave from memory. Pull real references from actual products first. Real examples surface options you wouldn't have generated yourself, and they let you cite something concrete when explaining the decision later.
 
 References happen in **two scans at two different times**, because they answer two different kinds of question. This is the first.
 
-**Phases 6 and 7 run as a loop, not a sequence.** A reference surfaces a mechanism you hadn't considered, which sends you back to the affinity map, which raises a new question to search. Expect to go around two or three times before it settles.
+**Phases 8 and 9 run as a loop, not a sequence.** A reference surfaces a mechanism you hadn't considered, which sends you back to the affinity map, which raises a new question to search. Expect to go around two or three times before it settles.
 
 Scan in this order, it matters:
 
@@ -118,15 +163,9 @@ Scan in this order, it matters:
 
 Anchoring is the risk to watch here, finding a pattern you like and quietly reverse-engineering requirements to justify it. The defense is that this scan's output is *candidates*, not decisions. You're widening the option set, not committing. The committing happens in the PRD.
 
-This scan is heavier than it looks: flow references for every P0 journey, plus screen references for the mechanisms. That's deliberate. It's work you'd otherwise do twice, badly, once here against a vague question and again later when the flow expansion needs references that have gone stale.
-
 If the platform assumption from Phase 2 turns out to be wrong or incomplete partway through, don't just swap the decision, re-gather references for the corrected platform. Patterns that make sense on mobile (accordions to save vertical space, full-page navigation) often aren't the best answer on desktop (where split-view / master-detail panels become viable), and vice versa. Keep the old research in the living doc marked as parked, not deleted, in case it's useful later (e.g. a future mobile version).
 
-## Phase 8: Success metrics, curated not exhaustive
-
-Brainstorm success metrics freely first, tracing each one back to a numbered problem. Then apply a curation pass: pick 3-5 primary metrics to headline (these carry the story in the deliverable), and keep the rest as supporting/reference detail. A long list of equally-weighted metrics reads as unfocused to a stakeholder audience. Use a named framework if it helps justify the cut (North Star Metric, HEART) rather than just asserting "these are the important ones."
-
-## Phase 9: Turn the solution concepts into a PRD before any screen work
+## Phase 10: Turn the solution concepts into a PRD before any screen work
 
 HMWs investigate. Solution concepts diverge into several candidate ideas. Neither is a requirement. A requirement is the missing middle: not a question, not a measure, not yet a UI decision, but a statement of what must be true of the thing you're about to design. Write it down before designing, or the screens become the only record of what was decided and nobody can audit them later.
 
@@ -134,16 +173,16 @@ Scope the PRD by inherited priority. Every requirement carries the P-label of th
 
 ### Structure
 
-Follow standard PRD convention (purpose, scope, functional and non-functional requirements split apart, acceptance criteria, metrics) rather than inventing a format, but keep it design-led, not an engineering spec. Ten sections:
+Follow standard PRD convention (purpose, scope, functional and non-functional requirements split apart, acceptance criteria, metrics) rather than inventing a format, but keep it design-led, not an engineering spec:
 
-1. **Cover and revision history.** Title, version, date, author. The history matters here because of "Reopening decisions" below, a superseded requirement should be visible as superseded.
+1. **Cover and revision history.** Title, version, date, author. The history matters because of "Reopening decisions" below, a superseded requirement should be visible as superseded.
 2. **Purpose, in scope, out of scope.** The out-of-scope list does real work. It's where scope discipline gets written down instead of re-argued.
 3. **Assumptions.** Reference the Phase 1 numbers, don't restate them ("per assumption #4").
 4. **Users.** One line and one primary pain point per persona. Not the full Phase 4 persona.
-5. **Feature areas.** The body. Sections come from the Phase 6 affinity map, so they're grouped by function, which is what keeps a shared mechanism as a single entry instead of three drifting copies.
+5. **Feature areas.** The body. Sections come from the Phase 8 affinity map, so they're grouped by function, which is what keeps a shared mechanism as a single entry instead of three drifting copies.
 6. **Key journeys.** Key journeys only, not the full flow. See below.
 7. **Non-functional requirements.** Refresh rates, performance, platform, accessibility. Split these out so they don't get buried inside a feature paragraph.
-8. **Success metrics.** The 3-5 primary ones from Phase 8 only.
+8. **Success metrics.** The 3-5 primary ones from Phase 5 only.
 9. **Deferred.** The P2 and P3 items, with their labels.
 10. **Open questions.**
 
@@ -169,9 +208,9 @@ Considered and dropped: separate exposure tab
 Four things that earns you:
 
 1. **Priority inherited**, so the build order and the scope cut line are readable without reorganizing anything.
-2. **Two-way traceability**, so the Phase 13 audit question "why is this field here" becomes a lookup instead of an argument.
+2. **Two-way traceability**, so the Phase 14 audit question "why is this field here" becomes a lookup instead of an argument.
 3. **Given/When/Then acceptance criteria**, which is what separates a requirement from a wish. If you can't write the criteria, the requirement isn't specific enough yet.
-4. **Considered and dropped**, so the divergent work from Phase 6 stays visible after you pick a winner instead of evaporating.
+4. **Considered and dropped**, so the divergent work from Phase 8 stays visible after you pick a winner instead of evaporating.
 
 State what the product must do, never how it's built. One mechanism answering three HMWs appears once with three trace links.
 
@@ -188,22 +227,25 @@ J-01  Operator reviews overnight exposure       [P0]
 
 Not fixed here: what the list defaults to on open,
 what happens when the filter returns nothing.
-Resolved in Phase 11.
+Resolved in Phase 12.
 ```
 
 The "not fixed here" line is the important part. It makes the handoff explicit, so nobody has to guess whether an unspecified behavior was an oversight or a deliberate deferral.
 
-The line to hold: a required sequence is a *what*, so it belongs here, and the flow references from Phase 7's first scan are what ground it. Branches, error paths, empty states, default states, and density decisions are *how*, and they need references you don't have yet, so specifying them in prose here means guessing, which is what this method exists to prevent. Leave them to Phase 11.
+The line to hold: a required sequence is a *what*, so it belongs here, and the flow references from Phase 9's first scan are what ground it. Branches, error paths, empty states, default states, and density decisions are *how*, and they need references you don't have yet, so specifying them in prose here means guessing, which is what this method exists to prevent. Leave them to Phase 12.
 
 This doesn't change how the PRD is organized. Feature areas stay grouped by function so a shared mechanism stays a single entry. Journeys reference requirement IDs in order, so one requirement can appear in several journeys without being duplicated anywhere.
 
-### PRD pages in FigJam
+### Where the PRD lives
 
-The PRD belongs in FigJam with the rest of the thinking, not in the Figma design file (see the tool split above). Build it as document pages in a dedicated board section, not only as markdown, since stakeholders read it alongside the board. Page frame is **680 × 992 maximum, with 42 padding on all four sides**, giving a 596-wide content column.
+Not in FigJam. Board is for thinking, the PRD is a specification.
 
-Make the requirement block a real component with dynamic properties (ID, priority, statement, traces, acceptance, dropped) rather than copy-pasted text layers, so a format change propagates instead of being redone per requirement. FigJam can't create components, only Figma Design can, so author the block once in a small kit file, publish it as a library, and consume it in FigJam where you can switch its variants. If per-instance text overrides turn out to be awkward in FigJam, fall back to one master template group you duplicate, and keep it as the single source of truth so the format still only changes in one place. Priority label uses the same color mapping as the HMW badges, with the same legend.
+1. **Figma** when the PRD needs to read as an equal to the screens and be reviewed alongside them. Build it as document pages, 680 × 992 maximum with 42 padding on all four sides, giving a 596-wide content column. Make the requirement block a real component with dynamic properties (ID, priority, statement, traces, acceptance, dropped) rather than copy-pasted text layers, so a format change propagates instead of being redone per requirement.
+2. **Google Docs** when the readers are product or engineering. Commenting, suggestion mode, and version history are the point, and heading structure gives you navigation for free.
 
-## Phase 10: Second reference scan, pages only
+Either way the priority label uses the same colour mapping as the HMW badges on the board, with the same legend.
+
+## Phase 11: Second reference scan, pages only
 
 The PRD is now your base, and it already fixed the sequence. So this scan doesn't repeat the flow research, it goes narrow: page-level references for the individual requirements, using `search_screens` (and `search_sections` if any of the deliverable is a web marketing surface).
 
@@ -211,7 +253,7 @@ The question changes shape between the two scans. Scan one asked "how do product
 
 Work requirement by requirement through the P0s and P1s rather than by feature area, and note which requirement each reference supports so the citation survives into the deck.
 
-## Phase 11: Only now, user flow
+## Phase 12: Only now, user flow
 
 Don't invent the sequence here, the PRD's key journeys already fixed it. This phase expands those journeys into the actual flow: the branches, the error and empty paths, the default states, and every per-item interaction question the PRD explicitly left open (default sort order, what updates when a filter changes, what's visible at each information density layer). By now you have the references and the requirements to reason from instead of guessing in a vacuum.
 
@@ -219,7 +261,7 @@ Work through every "not fixed here" line in the PRD and resolve it, then check n
 
 **Narrow flow lookups are allowed here, and only here.** The deferred items are sequence questions, and a page reference can't answer them: it can show you that an empty state exists, but not what triggered it, what the screen looked like immediately before, or where the user lands after. So pull specific flows (`search_flows`) for the branches, error paths, and empty states you're resolving. Keep it targeted to those, this is not a third full scan.
 
-## Phase 12: Settle the design system before drawing a single screen
+## Phase 13: Settle the design system before drawing a single screen
 
 The flow tells you what screens exist. It doesn't tell you what they're made of. Starting hi-fi without a settled system means inventing spacing, type, and color decisions one screen at a time, and by screen six they contradict screen one. Settle it once, in one place.
 
@@ -231,18 +273,18 @@ This phase is a question first, not a task. Ask the user which of three situatio
 
 Either way, before moving on: the system lives in the Figma Design file (it's construction, not thinking, so it does not go on the board), the tokens have semantic names rather than literal ones, and every component the flow needs exists. Record which of the three paths was taken and why in the living doc, because it explains a lot about how the screens look later.
 
-## Phase 13: Hi-fi execution, then a domain-authenticity audit
+## Phase 14: Hi-fi execution, then a domain-authenticity audit
 
 Build the screens carrying every decision forward, then stop and audit them against the real domain before calling them done. Two parts:
 
-1. **Keep the thread.** Every field, column, label, and interaction on a screen should trace to a requirement ID from Phase 9, and through it to an assumption, a reference, or a priority. If you can't name the requirement, it's either scope creep or a gap in the PRD.
+1. **Keep the thread.** Every field, column, label, and interaction on a screen should trace to a requirement ID from Phase 10, and through it to an assumption, a reference, or a priority. If you can't name the requirement, it's either scope creep or a gap in the PRD.
 2. **Audit for domain authenticity (the highest-leverage check).** The terms and units you reach for by default are usually the *consumer* version of the product. For a specialized audience (institutional finance, clinical, legal, logistics), that reads as amateur even when the layout is clean. After the first hi-fi pass, run a critical audit per area, grounded in real domain-authoritative sources (professional platforms and standards, not consumer apps): does a real professional call it this? Is this the unit they actually use? Is this field a real input, or decorative metadata? Reverse the ones that are wrong and mark them superseded (see "Reopening decisions").
 
-Watch for these recurring "reads retail" tells, all real findings from practice: a label from the retail/margin version of an instrument; a unit that only exists in the consumer product; a decorative status badge that isn't a calculation input; a headline that leads with the wrong number for the user's actual job (e.g. leading a risk/ops view with performance P&L instead of exposure). Also cut fields that look "complete" but don't serve the core job, an identifier or metric that only matters on a screen you aren't designing is clutter, not thoroughness.
+Watch for these recurring tells, all real findings from practice: a label from the consumer version of an instrument; a unit that only exists in the retail product; a decorative status badge that isn't a calculation input; a headline that leads with the wrong number for the user's actual job (e.g. leading a risk/ops view with performance P&L instead of exposure). Also cut fields that look "complete" but don't serve the core job, an identifier or metric that only matters on a screen you aren't designing is clutter, not thoroughness.
 
-## Phase 14: The deck, presented to stakeholders
+## Phase 15: The deck, presented to stakeholders
 
-Only now, with the screens finished, build the deck. It draws on everything upstream: the assumptions, the problems, the HMWs, the priorities, the requirements, the journeys, the flow, the system, the screens, and what you learned making them.
+Only now, with the screens finished, build the deck. It draws on everything upstream: the assumptions, the problems, the personas, the metrics, the HMWs, the priorities, the requirements, the journeys, the flow, the system, the screens, and what you learned making them.
 
 **Present it as a product review for stakeholders, not as a case study submission.** This is the single biggest framing lever, and it holds even when the actual audience is a grader, because a grader is evaluating whether you can talk to a business. The difference in practice:
 
@@ -255,33 +297,35 @@ Only now, with the screens finished, build the deck. It draws on everything upst
 Treat it as a design artifact, not a writeup.
 
 - **Medium**: pick a tool the user can edit and export cleanly (a native slides/design tool). If a first attempt can't export reliably or isn't customisable (e.g. a one-off HTML artifact that looks good but won't produce a clean PDF), switch mediums rather than patching, don't ship something the user can't own.
-- **Cohesion with the product**: reuse the product's own typography and color in the deck so the two read as one system. Prefer a light, editorial treatment with restraint; a dark-neon "techy" look tends to read as AI-generated. Place real exported screens (kept in sync with the design), not redrawn mockups, and re-export whenever a screen changes.
-- **Copy standards this audience notices** (mirror the user's own writing rules): no em-dashes as connectors; no uppercase dot-chain buzzword tags like "OWN BOOK · FIAT · CRYPTO" (rewrite as a plain sentence); human phrasing over consultant-speak; numbered lists, not dash bullets. Read every line back and ask "would a real person write this?"
+- **Cohesion with the product**: reuse the product's own typography and color in the deck so the two read as one system. Place real exported screens (kept in sync with the design), not redrawn mockups, and re-export whenever a screen changes.
+- **Copy standards this audience notices** (mirror the user's own writing rules): no em-dashes as connectors; no uppercase dot-chain buzzword tags (rewrite as a plain sentence); human phrasing over consultant-speak; numbered lists, not dash bullets. Read every line back and ask "would a real person write this?"
 - **Content framings that land** (each is a real fix that beat its first draft):
-  - Present a formula as a shared **spine + per-case additions**, not one deceptively simple line. It's more honest and shows domain depth (a single "(mark − cost) × qty" invites "is it really that simple?", the answer is the layered version).
-  - Turn a self-congratulatory "here is our rigor" slide into a concrete **contrast** (the easy/default way → what we built → why it matters). Judgment shown beats judgment claimed. Pair it with the business goal and 3 success metrics so the close carries an outcome, not a boast.
+  - Present a formula as a shared **spine + per-case additions**, not one deceptively simple line. It's more honest and shows domain depth.
+  - Turn a self-congratulatory "here is our rigor" slide into a concrete **contrast** (the easy/default way → what we built → why it matters). Judgment shown beats judgment claimed. Pair it with the business goal and the primary metrics so the close carries an outcome, not a boast.
   - Personas earn their slide with a real **pain point + a concrete mini-spec** (the specific facts that make the two designs differ), not adjectives.
-  - Put the **method on the flow slide** (how the flow was derived: HMW → affinity → prioritization → PRD) with a link to the board, so the process is visible, not merely asserted.
+  - Put the **method on the flow slide** (how the flow was derived: problems → personas → metrics → HMW → affinity → prioritization → PRD) with a link to the board, so the process is visible, not merely asserted.
   - Show **one real requirement block** rather than describing that a PRD exists. A single FR block with its trace, acceptance criteria, and dropped alternative proves the rigor in one glance, where a sentence claiming "we wrote requirements" proves nothing.
-- **Coverage check**: keep an explicit requirement→slide table so every requirement in the brief maps to at least one slide, and no slide is off-brief. Once Phase 9 exists this table is nearly free, the requirement IDs are already written and already traced, so the check becomes a join rather than a re-reading of the brief.
+- **Coverage check**: keep an explicit requirement→slide table so every requirement maps to at least one slide, and no slide is off-brief. Once Phase 10 exists this table is nearly free, the requirement IDs are already written and already traced, so the check becomes a join rather than a re-reading of the brief.
 
 ## Reopening decisions
 
 Treat every "resolved" decision as resolved-until-new-information, not permanent. When something upstream changes (a corrected platform, a persona detail that shifts a pain point, new research that contradicts an assumption), explicitly revisit anything downstream that was reasoned from the old version. Mark the old decision as superseded (with the reasoning for why) rather than silently overwriting it. The living doc, the FigJam board, and the PRD's revision history should all show this history, it demonstrates the same rigor that made the original decision credible in the first place. A superseded requirement keeps its ID and gets marked superseded, it doesn't get deleted and it doesn't get its ID reused.
 
-A decision can also be reversed not by new information but by re-asking whether it serves the user's actual job. A field added for "consistency" or "completeness" can later be the right thing to remove once you ask whether the core task (here, a *view-only monitor* of positions the user already holds) needs it, versus a screen you're not designing (trade, discovery, settlement). Removing it is not backtracking, it's scope discipline, record the removal and the reasoning the same way you'd record an addition.
+A decision can also be reversed not by new information but by re-asking whether it serves the user's actual job. A field added for "consistency" or "completeness" can later be the right thing to remove once you ask whether the core task needs it, versus a screen you're not designing. Removing it is not backtracking, it's scope discipline, record the removal and the reasoning the same way you'd record an addition.
 
 ## Documenting in FigJam alongside the process
 
 Build the board incrementally, matching the phases above, not all at once at the end:
-- **Problems**: numbered list, as a text block (not stickies, it's authored analysis, not discussion input).
-- **HMW**: grouped by theme, each individual HMW as its own sticky note so it can be prioritized/moved later. Add a color-coded priority badge (P0-P3) once Phase 5 is done, and always include a legend explaining what the colors mean, never assume the color mapping is self-evident.
-- **Personas**: goals as text, pain points as individual stickies (same reasoning as HMW, they're atomic items that may get referenced or grouped later).
-- **Success Metrics**: primary metrics visually distinguished (e.g. an accent bar or badge) from supporting metrics, matching the curation from Phase 8.
-- **Solution Concepts**: an affinity diagram, grouped by function (per Phase 6), stickies under category headers. Competing candidates for the same HMW sit side by side here, they don't get resolved until the PRD.
-- **PRD**: document pages, 680 × 992 max with 42 padding all sides (per Phase 9), requirement blocks as library component instances rather than loose text. Not stickies, it's a specification, not discussion input.
-- **User Flow**: the expanded flow from Phase 11, built off the PRD's key journeys, with branches and error paths drawn rather than described.
-- **UI Pattern References**: real screenshots (uploaded via the platform's asset upload, not invented mockups), grouped by pattern, each with a one-line caption naming the app and what it does. Keep the two scans as separate sub-groups, flow references from Phase 7 and page references from Phase 10, since they were gathered against different questions and mixing them loses that. If webp screenshots fail to render as fills after upload, convert to PNG first, it's a more broadly-supported format for this purpose.
+
+- **Problems**: numbered list, as a text block (not stickies, it's authored analysis, not discussion input). Mark which are stated in the brief and which are inferred.
+- **Personas**: goals as text, pain points as individual stickies (they're atomic items that get referenced and grouped later).
+- **Success Metrics**: primary metrics visually distinguished (e.g. an accent bar or badge) from supporting metrics, matching the curation from Phase 5. These sit *before* the HMW section on the board, so the board reads in the same order as the process.
+- **HMW**: grouped by theme, each individual HMW as its own sticky so it can be prioritized and moved later. Add a color-coded priority badge (P0-P3) once Phase 7 is done, and always include a legend explaining what the colors mean, never assume the color mapping is self-evident.
+- **Solution Concepts**: an affinity diagram, grouped by function (per Phase 8), stickies under category headers. Competing candidates for the same HMW sit side by side here, they don't get resolved until the PRD.
+- **UI Pattern References**: real screenshots (uploaded via the platform's asset upload, not invented mockups), grouped by pattern, each with a one-line caption naming the app and what it does. Keep the two scans as separate sub-groups, flow references from Phase 9 and page references from Phase 11, since they were gathered against different questions and mixing them loses that. If webp screenshots fail to render as fills after upload, convert to PNG first, it's a more broadly-supported format for this purpose.
+- **User Flow**: the expanded flow from Phase 12, built off the PRD's key journeys, with branches and error paths drawn rather than described.
+
+The PRD is not a board section. Link to it from the board instead of duplicating requirements as stickies.
 
 Always re-screenshot a section after editing it to verify it actually rendered as intended before moving on, don't assume the write succeeded just because the tool call returned success.
 

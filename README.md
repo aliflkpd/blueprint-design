@@ -13,20 +13,23 @@ When triggered, Claude will work through a design brief in phases instead of jum
 1. Explain the brief in the user's terms, without assuming domain fluency
 2. Lock explicit assumptions before designing (with research backing numbers, not guesses)
 3. Confirm hard constraints (platform, format, language) explicitly rather than inferring them
-4. Frame the problem, then generate How Might We (HMW) statements
-5. Build personas grounded in the brief, then validate every HMW against every pain point to catch gaps
-6. Prioritize (P0-P3) so a limited slide/page budget goes to what matters most
-7. Converge HMWs into concrete Solution Concepts, keeping more than one candidate per HMW
-8. Run the first reference scan, flows before screens (Mobbin, Lazyweb, WebSearch), looping with the previous step rather than following it
-9. Curate success metrics to a few primary ones instead of an unfocused list
-10. Turn the solution concepts into a PRD, so requirements are written, prioritized, traced, and testable before any screen work starts, including the key journeys that fix what order things happen in
-11. Run the second reference scan, pages only, narrow and per-requirement now that the PRD says what each one has to accomplish
-12. Only then design the user flow, expanding those journeys into branches, error paths, and default states
-13. Settle the design system first, by adopting the one the user already owns, building only what the flow needs, or recommending one with the tradeoff named
-14. Build the hi-fi screens, then audit whether the terminology and units actually read like the real domain instead of a retail default
-15. Present the deck as a product review for stakeholders rather than a case-study submission, cohesive with the product's own design language and traceable back to every requirement or validated decision
+4. Frame the problem as a numbered list, separating what the brief states from what you inferred
+5. Build personas grounded in the brief, with first-person pain points
+6. Define success metrics **before any ideation**, traced to problems and pain points, curated to 3-5 primary
+7. Generate How Might We statements across themes, then run a three-way coverage check (pain point, problem, and metric)
+8. Prioritize (P0-P3), using "does it move a primary metric" as the strongest available reasoning
+9. Converge HMWs into concrete Solution Concepts, keeping more than one candidate per HMW
+10. Run the first reference scan, flows before screens (Mobbin, Lazyweb, WebSearch), looping with the previous step rather than following it
+11. Turn the solution concepts into a PRD, so requirements are written, prioritized, traced, and testable before any screen work starts, including the key journeys that fix what order things happen in
+12. Run the second reference scan, pages only, narrow and per-requirement now that the PRD says what each one has to accomplish
+13. Only then design the user flow, expanding those journeys into branches, error paths, and default states
+14. Settle the design system, by adopting the one the user already owns, building only what the flow needs, or recommending one with the tradeoff named
+15. Build the hi-fi screens, then audit whether the terminology and units actually read like the real domain instead of a consumer default
+16. Present the deck as a product review for stakeholders rather than a case-study submission, cohesive with the product's own design language and traceable back to every requirement or validated decision
 
-It also sets a strict tool split (everything that is thinking lives in FigJam, only screens live in Figma), a two-stage naming convention (a boring working name at the start, the real product name once the PRD exists), and describes how to keep a living markdown decision document and a parallel FigJam board in sync throughout, and how to handle reopening a decision when new information (or a stakeholder) invalidates something already "resolved."
+Two orderings in there are non-obvious and deliberate: personas come before metrics, and metrics come before HMW. You cannot say what "better" means before you know whose job you are improving, and you cannot reject an HMW without a metric to reject it against.
+
+It also sets a strict tool split (thinking on the FigJam board, the PRD in Figma or Google Docs, screens in Figma Design, deck in Slides), a two-stage naming convention (a boring working name at the start, the real product name once the PRD exists), and describes how to keep a living markdown decision document and a parallel FigJam board in sync throughout, and how to handle reopening a decision when new information (or a stakeholder) invalidates something already "resolved."
 
 ## Install
 
