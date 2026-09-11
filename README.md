@@ -13,8 +13,8 @@ When triggered, Claude will work through a design brief in phases instead of jum
 1. Explain the brief in the user's terms, without assuming domain fluency
 2. Lock explicit assumptions before designing (with research backing numbers, not guesses)
 3. Confirm hard constraints (platform, format, language) explicitly rather than inferring them
-4. Frame the problem as a numbered list, separating what the brief states from what you inferred
-5. Build personas grounded in the brief, with first-person pain points
+4. Build personas grounded in the brief, with first-person pain points
+5. Frame the problem as a numbered list where every line names whose problem it is, separating what the brief states from what you inferred
 6. Define success metrics **before any ideation**, traced to problems and pain points, curated to 3-5 primary
 7. Generate How Might We statements across themes, then run a three-way coverage check (pain point, problem, and metric)
 8. Prioritize (P0-P3), using "does it move a primary metric" as the strongest available reasoning
@@ -27,7 +27,9 @@ When triggered, Claude will work through a design brief in phases instead of jum
 15. Build the hi-fi screens, then audit whether the terminology and units actually read like the real domain instead of a consumer default
 16. Present the deck as a product review for stakeholders rather than a case-study submission, cohesive with the product's own design language and traceable back to every requirement or validated decision
 
-Two orderings in there are non-obvious and deliberate: personas come before metrics, and metrics come before HMW. You cannot say what "better" means before you know whose job you are improving, and you cannot reject an HMW without a metric to reject it against.
+Three orderings in there are non-obvious and deliberate: personas come before problem framing, personas come before metrics, and metrics come before HMW. A framed problem is a problem belonging to someone, so framing first produces complaints nobody owns. You cannot say what "better" means before you know whose job you are improving. And you cannot reject an HMW without a metric to reject it against.
+
+The raw inventory of what the brief claims is broken still happens first, while reading the brief. That is reading comprehension and needs no persona. What moves after the persona is the numbered problem list.
 
 It also sets a strict tool split (thinking on the FigJam board, the PRD in Figma or Google Docs, screens in Figma Design, deck in Slides), a two-stage naming convention (a boring working name at the start, the real product name once the PRD exists), and describes how to keep a living markdown decision document and a parallel FigJam board in sync throughout, and how to handle reopening a decision when new information (or a stakeholder) invalidates something already "resolved."
 

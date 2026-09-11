@@ -15,16 +15,19 @@ Do not skip to screens before the earlier phases are done. Every phase here exis
 
 ## The order, at a glance
 
-The sequence matters more than any single phase, and two orderings in it are non-obvious:
+The sequence matters more than any single phase, and three orderings in it are non-obvious:
 
-1. **Personas come before success metrics**, because you can't say what "better" means until you know whose job you're improving.
-2. **Success metrics come before HMW**, because metrics are what let you reject an HMW. Ideating first and measuring later means every HMW looks equally valid, and the priority pass in Phase 7 has nothing to sort against. This matches standard practice: the Define stage produces problem statement, metrics, and constraints together, and all of it lands before ideation.
+1. **Personas come before problem framing**, because a framed problem is a problem belonging to someone. Standard practice writes the point-of-view statement as *[persona] needs [something] because [insight]*, which is impossible to write without the persona. Frame first and you produce complaints nobody owns.
+2. **Personas come before success metrics**, because you can't say what "better" means until you know whose job you're improving.
+3. **Success metrics come before HMW**, because metrics are what let you reject an HMW. Ideating first and measuring later means every HMW looks equally valid, and the priority pass has nothing to sort against. This matches standard practice: the Define stage produces problem statement, metrics, and constraints together, and all of it lands before ideation.
 
 ```
-brief → problems → personas → metrics → HMW → priority → solution concepts
+brief → personas → problems → metrics → HMW → priority → solution concepts
   → reference scan 1 (flows then screens) → PRD
   → reference scan 2 (pages per requirement) → user flow → design system → hi-fi → deck
 ```
+
+Note the one thing that is *not* reordered: the raw inventory of what the brief claims is broken still happens first, in Phase 0. That is reading comprehension and needs no persona. What moves after the persona is the **numbered problem list**, because that one has to name whose problem each line is.
 
 ## The artifacts you maintain in parallel
 
@@ -62,11 +65,13 @@ File naming uses numbered prefixes so files and pages sort in process order rath
 | Figma Slides | `<Product> 04 Stakeholder Deck`, or `04 Case Study` when the audience is a grader |
 | Living doc | `<product>.md`, kebab-case |
 
-Same logic inside each file. FigJam sections run `01 Problems`, `02 Personas`, `03 Metrics`, `04 HMW`, `05 Solution Concepts`, `06 References`, `07 User Flow`. Figma pages run `01 Foundations`, `02 Components`, `03 Screens`, `04 Exports`.
+Same logic inside each file. FigJam sections run `01 Personas`, `02 Problems`, `03 Metrics`, `04 HMW`, `05 Solution Concepts`, `06 References`, `07 User Flow`. Figma pages run `01 Foundations`, `02 Components`, `03 Screens`, `04 Exports`.
 
 ## Phase 0: Understand the brief, in the user's terms
 
 Read the brief fully before asking anything. If the user says they're not from the domain the brief is about (finance, healthcare, logistics, whatever), do not assume they know the jargon. Explain domain terms with plain analogies before using them in later discussion, and check they're following before moving on. A user who doesn't feel lost is a user who can actually validate your decisions instead of rubber-stamping them.
+
+While reading, keep a raw inventory of everything the brief *claims* is broken, in its own words. This is reading comprehension, not analysis, so it needs no persona and it is not yet the numbered problem list. It becomes the raw material for Phase 4, where each claim either finds an owner or gets dropped. The output of this phase is a shared understanding, not a document.
 
 ## Phase 1: Lock explicit assumptions before designing anything
 
@@ -86,27 +91,31 @@ If an assumption involves a number or an industry-standard pattern (fee rates, r
 
 Platform (mobile vs. desktop vs. web), format, language, deliverable type: these are exactly the kind of thing that feels obvious until it isn't. If the brief doesn't state it and the user hasn't said it, ask directly rather than picking the more common default and hoping. Getting this wrong late (after references, flows, or interaction patterns have been built around the wrong assumption) means real rework, not just a footnote. When it does change mid-process, see "Reopening decisions" below rather than pretending nothing built on the old assumption.
 
-## Phase 3: Problem framing
-
-Write out the concrete, numbered list of problems the brief describes, in the brief's or deliverable's required language (translate if the working conversation is in a different language than the deliverable needs to be).
-
-Number them, because every persona pain point, metric, HMW, requirement, and slide from here on points back to one of these numbers. An artifact that traces to no numbered problem is either a gap in this list or something you brought in from outside the brief, and both are worth knowing.
-
-Separate what the brief actually states from what you are inferring. Inferred problems are allowed, they just get labelled as inferred so nobody mistakes them for requirements later.
-
-## Phase 4: Personas grounded in the brief
+## Phase 3: Personas grounded in the brief
 
 Build personas only from what the brief actually tells you about the users (role, goals, context) plus reasonable, clearly-labeled illustrative detail (a name, a specific scenario) for readability. Each persona needs concrete pain points, phrased as first-person frustrations, not restated feature requests.
 
-Personas come before metrics for a reason: a metric is a claim about someone's job getting better. Without a persona you end up measuring things the business likes rather than things a user would notice.
+Personas come before problem framing for a reason, and it is the same reason standard practice writes a point-of-view statement as *[persona] needs [something] because [insight]*: a framed problem is a problem belonging to someone. Frame first and you get a list of complaints nobody owns, which then survives all the way into requirements because nothing downstream ever forces you to name the sufferer.
+
+The raw inventory of what the brief *claims* is broken is a different artifact, and it belongs to Phase 0. That one is reading comprehension and needs no persona. This phase and the next turn that inventory into problems with an owner.
 
 For pain points that look like a "nice to have," check whether the domain has a harder, more serious real-world justification before writing it off as polish (e.g. an "operator notices unusual account activity" feature can be reframed from "helpful dashboard convenience" to "risk management and compliance function" once you consider what a real operator in that industry is actually accountable for). This reframing changes how much weight the feature deserves later without changing what it does.
+
+## Phase 4: Problem framing, anchored to the persona
+
+Now write the concrete, numbered list of problems, in the brief's or deliverable's required language (translate if the working conversation is in a different language than the deliverable needs to be).
+
+Each numbered problem must name whose problem it is. A line that cannot name a persona and a pain point behind it is either a business wish or something you imported from outside the brief, and both are worth catching here rather than three phases later.
+
+Number them, because every metric, HMW, requirement, and slide from here on points back to one of these numbers. An artifact that traces to no numbered problem is a gap in this list.
+
+Separate what the brief actually states from what you are inferring. Inferred problems are allowed, they just get labelled as inferred so nobody mistakes them for requirements later.
 
 ## Phase 5: Success metrics, before any ideation
 
 This is where you decide what "better" means, and it happens before HMW on purpose. Ideate first and every HMW looks valid, because there is nothing to reject it with. The Define stage of standard practice bundles problem statement, metrics, and constraints, and all of it lands before ideation.
 
-1. Brainstorm freely first, tracing each candidate metric back to a numbered problem from Phase 3 and a persona pain point from Phase 4. A metric that traces to neither is not a metric, it's a habit.
+1. Brainstorm freely first, tracing each candidate metric back to a persona pain point from Phase 3 and a numbered problem from Phase 4. A metric that traces to neither is not a metric, it's a habit.
 2. Then curate: pick 3-5 primary metrics to headline, and keep the rest as supporting detail. A long list of equally-weighted metrics reads as unfocused to a stakeholder audience.
 3. Use a named framework if it helps justify the cut (North Star Metric, HEART) rather than just asserting "these are the important ones."
 
@@ -178,7 +187,7 @@ Follow standard PRD convention (purpose, scope, functional and non-functional re
 1. **Cover and revision history.** Title, version, date, author. The history matters because of "Reopening decisions" below, a superseded requirement should be visible as superseded.
 2. **Purpose, in scope, out of scope.** The out-of-scope list does real work. It's where scope discipline gets written down instead of re-argued.
 3. **Assumptions.** Reference the Phase 1 numbers, don't restate them ("per assumption #4").
-4. **Users.** One line and one primary pain point per persona. Not the full Phase 4 persona.
+4. **Users.** One line and one primary pain point per persona. Not the full Phase 3 persona.
 5. **Feature areas.** The body. Sections come from the Phase 8 affinity map, so they're grouped by function, which is what keeps a shared mechanism as a single entry instead of three drifting copies.
 6. **Key journeys.** Key journeys only, not the full flow. See below.
 7. **Non-functional requirements.** Refresh rates, performance, platform, accessibility. Split these out so they don't get buried inside a feature paragraph.
@@ -317,8 +326,8 @@ A decision can also be reversed not by new information but by re-asking whether 
 
 Build the board incrementally, matching the phases above, not all at once at the end:
 
-- **Problems**: numbered list, as a text block (not stickies, it's authored analysis, not discussion input). Mark which are stated in the brief and which are inferred.
-- **Personas**: goals as text, pain points as individual stickies (they're atomic items that get referenced and grouped later).
+- **Personas**: goals as text, pain points as individual stickies (they're atomic items that get referenced and grouped later). This section comes first on the board, because the problems below are written against it.
+- **Problems**: numbered list, as a text block (not stickies, it's authored analysis, not discussion input). Each line names the persona it belongs to. Mark which are stated in the brief and which are inferred.
 - **Success Metrics**: primary metrics visually distinguished (e.g. an accent bar or badge) from supporting metrics, matching the curation from Phase 5. These sit *before* the HMW section on the board, so the board reads in the same order as the process.
 - **HMW**: grouped by theme, each individual HMW as its own sticky so it can be prioritized and moved later. Add a color-coded priority badge (P0-P3) once Phase 7 is done, and always include a legend explaining what the colors mean, never assume the color mapping is self-evident.
 - **Solution Concepts**: an affinity diagram, grouped by function (per Phase 8), stickies under category headers. Competing candidates for the same HMW sit side by side here, they don't get resolved until the PRD.
