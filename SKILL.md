@@ -111,6 +111,8 @@ Number them, because every metric, HMW, requirement, and slide from here on poin
 
 Separate what the brief actually states from what you are inferring. Inferred problems are allowed, they just get labelled as inferred so nobody mistakes them for requirements later.
 
+**Variant: merged problem list.** The default above is one problem per persona, because a framed problem needs an owner. But when the deliverable is scoped tight enough that a per-persona split would read as redundant, or you're matching an existing reference or precedent that already merges them, a single numbered list mixing personas together is an acceptable substitute, still numbered for the same downstream traceability. Each line should still be groundable in a persona's pain point and a brief-based fact even if it isn't labelled by name on every line. Record which mode is in effect in the living doc so it's not ambiguous later.
+
 ## Phase 5: Success metrics, before any ideation
 
 This is where you decide what "better" means, and it happens before HMW on purpose. Ideate first and every HMW looks valid, because there is nothing to reject it with. The Define stage of standard practice bundles problem statement, metrics, and constraints, and all of it lands before ideation.
@@ -147,6 +149,8 @@ Every project has a slide, page, or time budget that can't cover everything with
 - **P3, low**: a small interaction detail, mention briefly, doesn't need dedicated space.
 
 Write down the reasoning per item, not just the label. Because metrics already exist, the strongest reasoning available here is "this one moves a primary metric and that one doesn't," which is a far better argument than a feeling about importance.
+
+**Variant: skipping prioritization.** Not every project needs the P0-P3 pass, sometimes the scope is small enough that everything that survived the Phase 6 coverage check ships, or the user explicitly says priority scaling isn't needed (e.g. to match a reference or precedent that doesn't use it). When that's the case, skip this phase outright rather than assigning labels nobody will use downstream: every HMW that passed the coverage check moves forward as in scope, Phase 8 answers all of them rather than just P0/P1, the PRD (Phase 10) drops the P-label and the Deferred section entirely, and the priority-ordering guidance in Phases 11, 14, and 15 doesn't apply. Record the choice in the living doc as soon as it's made, since it changes how several later phases read.
 
 ## Phase 8: Converge HMWs into concrete Solution Concepts
 
