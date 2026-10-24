@@ -83,6 +83,17 @@ For each gap:
 3. Get the user's confirmation, or research it (see Phase 1a) if it's the kind of thing that has a real-world standard.
 4. Record the resolved assumption in the living doc immediately, numbered so it can be referenced later ("per assumption #4...").
 
+### Sort every item into one of four classes
+
+Not every gap carries the same risk, so don't log them all the same way. Tag each entry in the assumption log with a class:
+
+1. **Known.** Stated in the brief, the user's answers, or the product docs.
+2. **Design assumption.** A low-risk choice made from context (a default sort order, a tab layout). Write it down, move on.
+3. **Unconfirmed capability.** Something products like this usually do, proposed but not stated (export, notifications, bulk edit). Label it unconfirmed everywhere it appears, including the PRD.
+4. **Fact, policy, or claim.** Fees, refund times, limits, guarantees, legal wording, anything a user would rely on. Never invent these. Ask, or research with a citation (Phase 1a). If neither is possible, the screen shows a clearly marked placeholder, not a believable number.
+
+Class 4 is the one that silently turns into "a promise the product never made" on a finished screen. Class 3 is the one that turns into scope creep.
+
 ### Phase 1a: Research before assuming, especially for numbers
 
 If an assumption involves a number or an industry-standard pattern (fee rates, refresh intervals, calculation formulas, typical platform conventions), don't invent a plausible-sounding number. Use WebSearch to find what real products in that space actually do, and cite it. A user proposing a flat number across categories that don't behave the same way in reality (e.g. one fee rate for wildly different asset classes) is a signal to research rather than agree by default — push back gently, research, and bring back a differentiated, cited answer.
@@ -176,6 +187,14 @@ Scan in this order, it matters:
 
 Anchoring is the risk to watch here, finding a pattern you like and quietly reverse-engineering requirements to justify it. The defense is that this scan's output is *candidates*, not decisions. You're widening the option set, not committing. The committing happens in the PRD.
 
+**Label what each reference actually tells you.** For every note taken from a reference, tag it:
+
+1. **Measured.** A number you can read off the screen (a row height, a column count, a step count in a flow).
+2. **Observed.** Something visible: the pattern exists, the state exists, the label says this.
+3. **Inferred.** Your guess about why, or about behavior you can't see (what triggers the empty state, how often it refreshes).
+
+Inferred notes can still be useful, but they can't be cited as "what real products do." This is the practical defense against the anchoring problem above, and it carries into the Evidence line of the PRD requirement block.
+
 If the platform assumption from Phase 2 turns out to be wrong or incomplete partway through, don't just swap the decision, re-gather references for the corrected platform. Patterns that make sense on mobile (accordions to save vertical space, full-page navigation) often aren't the best answer on desktop (where split-view / master-detail panels become viable), and vice versa. Keep the old research in the living doc marked as parked, not deleted, in case it's useful later (e.g. a future mobile version).
 
 ## Phase 10: Turn the solution concepts into a PRD before any screen work
@@ -216,7 +235,14 @@ Acceptance: Given a portfolio with 3 asset
   visible without scrolling or navigation.
 Considered and dropped: separate exposure tab
   (adds a navigation step to a monitoring job)
+Evidence:   Reference scan 1, 4 of 5 monitoring tools
+  show exposure inline (Observed)
+Confidence: Medium
+[CONFIRM]   Exposure is calculated on mark price,
+  not last trade. Changes the numbers if wrong.
 ```
+
+`Evidence` says what the requirement rests on, using the labels from Phase 9 (Measured, Observed, Inferred), or "None" when it is a judgment call. `Confidence` is Low, Medium, or High. `[CONFIRM]` appears only when the requirement depends on a class 3 or class 4 item from Phase 1 that a stakeholder hasn't signed off on, and it states what changes if the guess is wrong. A requirement with Evidence "None" and Confidence "Low" is allowed, it just can't hide. These lines are what the stakeholder discussion in Phase 15 should spend its time on.
 
 Four things that earns you:
 
@@ -264,13 +290,13 @@ The PRD is now your base, and it already fixed the sequence. So this scan doesn'
 
 The question changes shape between the two scans. Scan one asked "how do products in this space handle this class of problem." Scan two asks "FR-POS-07 needs a filter pattern for a monitoring view, what do real tools in this domain actually do." Narrow, per-requirement, and answerable, because the requirement already told you what the thing has to accomplish.
 
-Work requirement by requirement through the P0s and P1s rather than by feature area, and note which requirement each reference supports so the citation survives into the deck.
+Work requirement by requirement through the P0s and P1s rather than by feature area, and note which requirement each reference supports so the citation survives into the deck. Keep the Measured, Observed, Inferred tags from Phase 9 on every note.
 
 ## Phase 12: Only now, user flow
 
 Don't invent the sequence here, the PRD's key journeys already fixed it. This phase expands those journeys into the actual flow: the branches, the error and empty paths, the default states, and every per-item interaction question the PRD explicitly left open (default sort order, what updates when a filter changes, what's visible at each information density layer). By now you have the references and the requirements to reason from instead of guessing in a vacuum.
 
-Work through every "not fixed here" line in the PRD and resolve it, then check nothing is left unanswered. Anything you resolve that contradicts a requirement is a signal to reopen that requirement, not to quietly design around it.
+Work through every "not fixed here" line in the PRD and resolve it, then check nothing is left unanswered. For every screen in the flow, also walk the state list in the Phase 14 Delivery Gate (loading, empty, offline, and so on) and decide which apply, so the states are in the flow before they are in the screens. Anything you resolve that contradicts a requirement is a signal to reopen that requirement, not to quietly design around it.
 
 **Narrow flow lookups are allowed here, and only here.** The deferred items are sequence questions, and a page reference can't answer them: it can show you that an empty state exists, but not what triggered it, what the screen looked like immediately before, or where the user lands after. So pull specific flows (`search_flows`) for the branches, error paths, and empty states you're resolving. Keep it targeted to those, this is not a third full scan.
 
@@ -294,6 +320,24 @@ Build the screens carrying every decision forward, then stop and audit them agai
 2. **Audit for domain authenticity (the highest-leverage check).** The terms and units you reach for by default are usually the *consumer* version of the product. For a specialized audience (institutional finance, clinical, legal, logistics), that reads as amateur even when the layout is clean. After the first hi-fi pass, run a critical audit per area, grounded in real domain-authoritative sources (professional platforms and standards, not consumer apps): does a real professional call it this? Is this the unit they actually use? Is this field a real input, or decorative metadata? Reverse the ones that are wrong and mark them superseded (see "Reopening decisions").
 
 Watch for these recurring tells, all real findings from practice: a label from the consumer version of an instrument; a unit that only exists in the retail product; a decorative status badge that isn't a calculation input; a headline that leads with the wrong number for the user's actual job (e.g. leading a risk/ops view with performance P&L instead of exposure). Also cut fields that look "complete" but don't serve the core job, an identifier or metric that only matters on a screen you aren't designing is clutter, not thoroughness.
+
+### Delivery Gate, before hi-fi counts as done
+
+Run this after the domain audit. Items 1 to 3 are gates: fix them before moving to the deck. Item 4 is a question to ask of every decorative choice.
+
+1. **No invented content.**
+   1. No fake data or metrics presented as real. Sample numbers are marked as sample.
+   2. No fake testimonials, logos, or people.
+   3. No placeholder copy left in a final screen.
+   4. No fake urgency or scarcity (countdowns, "only 2 left") unless the product really does it.
+   5. No fee, limit, policy, or promise that is a class 4 item from Phase 1 without a confirmed source. Shown as an assumption or left out.
+2. **Clear purpose and no duplicates.**
+   1. Each screen has one goal and one primary action. Competing primary actions get resolved, not styled to look equal.
+   2. No two components that do the same job. Search the design system before creating one (Phase 13).
+3. **States that exist beyond the happy path.** For each screen, check which of these apply and that each one is drawn: loading, empty, error, offline, processing (action in flight), blocked by a rule (insufficient balance, no permission), declined or failed, and the narrowest supported width. A screen with only its happy path is a gap in the flow, not a finished screen.
+4. **Why does this exist?** For every card, gradient, illustration, decorative icon, badge, shadow, glow, glass or blur effect, background pattern, and animation, answer in one line. Acceptable reasons: it groups related content, shows a status someone acts on, encodes a value, explains something words can't, or communicates state. If the only reason is that it looks finished, remove it.
+
+When the gate is done, write a short report in the living doc: what was checked and passed, what was checked and fixed, and what was not checked (for example, "offline state not drawn, no requirement yet"). A report that says everything passed with nothing skipped is suspicious. The "not checked" line is the useful one.
 
 ## Phase 15: The deck, presented to stakeholders
 
