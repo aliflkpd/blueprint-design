@@ -1,6 +1,17 @@
 ---
 name: blueprint-design
-description: Use whenever the user is designing a product or feature from zero and needs a systematic way to generate hypotheses, converge them into concrete prototypes, and validate which ones the business actually needs, not only for a case study or take-home assignment (though those still trigger it too, as a compressed instance of the same process). Trigger this any time the user shares a design brief (including ranking the biggest problems of an existing page, labeling assumptions by source, field interviews and regulation research, and drawing customer journeys before the user flow), a case study document, a take-home design test, or asks to work through personas, HMW (How Might We) statements, problem framing, prioritization (P0-P3), success metrics, a PRD or product requirements document, functional and non-functional requirements, acceptance criteria, or a design decision log, even if they don't explicitly ask for a "process" or "methodology." Also use when the user wants to keep a living decision document alongside a FigJam board while designing, wants success metrics defined before ideation starts, wants HMWs or pain points validated for gaps before moving on, wants to generate multiple solution hypotheses before committing to one, wants solution concepts turned into written requirements before any screen work starts, needs to settle a design system (adopt an existing one, build a new one, or get a recommendation) before hi-fi begins, needs to prep decisions or prototypes for a real stakeholder discussion and validation, or is deciding on UI interaction patterns and should ground the decision in real references (Mobbin flow and screen search, Lazyweb, WebSearch) instead of guessing from memory. Push toward this skill even for what looks like "just a quick brainstorm" on a design brief, since good product design is judged on process rigor and validated reasoning, not just final screens. Keep using it through hi-fi execution and the final presentation or stakeholder deck: auditing whether the UI's terminology reads like the real domain (professional vs consumer), reversing decisions that no longer serve the core job, and producing a cohesive, non-AI-slop deliverable that traces every slide back to a requirement or a validated decision.
+description: >-
+  Product design method for any AI agent. Use when designing a product or feature
+  from zero, or when the user shares a design brief, take-home design test or case
+  study. Walks the brief step by step, scope and deliverables, gaps in the brief
+  closed by validating with users or stakeholders (or labeled assumptions when there
+  is no access), desk and primary research, personas, ranked problems, success
+  metrics before ideation, HMW with a coverage check, P0-P3 priority, solution
+  concepts, reference scans (inspiration sites, Mobbin, Lazyweb), requirements or a
+  PRD, customer journeys before the user flow, a real design system, hi-fi screens in
+  every state, and a product review deck. Keeps a living decision doc so every screen
+  traces back to a requirement, assumption or reference. Use it even for a quick
+  brainstorm on a brief.
 ---
 
 # Blueprint Design
