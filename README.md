@@ -1,6 +1,6 @@
 # Blueprint Design
 
-A Claude Code skill for designing a product or feature from zero: generate hypotheses, converge them into concrete prototypes, and validate which ones the business actually needs. It encodes a step-by-step method for going from a raw brief to a deliverable ready for real stakeholders, developed by working through a real multi-asset trading platform case study end to end, but the method itself is general-purpose product design, not a test-taking trick. Use it for a graded case study or take-home assignment, a 0-to-1 feature, or a real discovery effort with a business team, they all run on the same underlying process.
+A Claude Code skill for designing a product or feature from zero: generate hypotheses, converge them into concrete prototypes, and validate which ones the business actually needs. It encodes a step-by-step method for going from a raw brief to a deliverable ready for real stakeholders, developed by working through a real multi-asset trading platform case study end to end and refined on a real banking product design test, but the method itself is general-purpose product design, not a test-taking trick. Use it for a graded case study or take-home assignment, a 0-to-1 feature, or a real discovery effort with a business team, they all run on the same underlying process.
 
 A blueprint isn't the building, it's what makes the building sound enough to actually construct. This skill covers the reasoning and documentation phases that generate and narrow down hypotheses before committing real effort to one, but it's built to feed directly into the real hi-fi design work that follows, not to stop at a well-organized FigJam board.
 
@@ -10,22 +10,23 @@ The core idea: **good product design is judged on the visible thinking, not just
 
 When triggered, Claude will work through a design brief in phases instead of jumping straight to screens:
 
-1. Explain the brief in the user's terms, without assuming domain fluency
-2. Lock explicit assumptions before designing (with research backing numbers, not guesses)
-3. Confirm hard constraints (platform, format, language) explicitly rather than inferring them
-4. Build personas grounded in the brief, with first-person pain points
-5. Frame the problem as a numbered list where every line names whose problem it is, separating what the brief states from what you inferred
-6. Define success metrics **before any ideation**, traced to problems and pain points, curated to 3-5 primary
-7. Generate How Might We statements across themes, then run a three-way coverage check (pain point, problem, and metric)
-8. Prioritize (P0-P3), using "does it move a primary metric" as the strongest available reasoning
-9. Converge HMWs into concrete Solution Concepts, keeping more than one candidate per HMW
-10. Run the first reference scan, flows before screens (Mobbin, Lazyweb, WebSearch), looping with the previous step rather than following it
-11. Turn the solution concepts into a PRD, so requirements are written, prioritized, traced, and testable before any screen work starts, including the key journeys that fix what order things happen in
-12. Run the second reference scan, pages only, narrow and per-requirement now that the PRD says what each one has to accomplish
-13. Only then design the user flow, expanding those journeys into branches, error paths, and default states
-14. Settle the design system, by adopting the one the user already owns, building only what the flow needs, or recommending one with the tradeoff named
-15. Build the hi-fi screens, then audit whether the terminology and units actually read like the real domain instead of a consumer default
-16. Present the deck as a product review for stakeholders rather than a case-study submission, cohesive with the product's own design language and traceable back to every requirement or validated decision
+1. Explain the brief in the user's terms, and list exactly which deliverables it asks for, so anything extra is a conscious choice
+2. Lock explicit assumptions before designing, each labeled by source (known, interview, design decision, open) with how to confirm it
+3. Research with three kinds of sources, field interviews, the official text of rules and regulations, and how others do it, and record what was searched and not found
+4. Confirm hard constraints (platform, format, language) explicitly rather than inferring them
+5. Build personas grounded in the brief, with first-person pain points
+6. Frame the problem as a numbered list where every line names whose problem it is, and rank the biggest problems with written criteria and a comparison table
+7. Define success metrics **before any ideation**, traced to problems and pain points, curated to 3-5 primary
+8. Generate How Might We statements across themes, then run a three-way coverage check (pain point, problem, and metric)
+9. Prioritize (P0-P3), using "does it move a primary metric" as the strongest available reasoning
+10. Converge HMWs into concrete Solution Concepts, keeping more than one candidate per HMW
+11. Run the first reference scan, flows before screens (Mobbin, Lazyweb, WebSearch), looping with the previous step rather than following it
+12. Write the requirements down before any screen work, as a PRD only when the brief or its readers need one
+13. Run the second reference scan, pages only, narrow and per-requirement
+14. Draw customer journeys per type of user, then merge them into the user flow as the last discovery step
+15. Settle the design system and build it for real (variables, text styles, components, screens from instances)
+16. Build the hi-fi screens in every state the brief requires, annotate the file, then audit the terminology against the real domain
+17. Present the deck as a product review, with a slide that separates what is known from what is assumed
 
 Three orderings in there are non-obvious and deliberate: personas come before problem framing, personas come before metrics, and metrics come before HMW. A framed problem is a problem belonging to someone, so framing first produces complaints nobody owns. You cannot say what "better" means before you know whose job you are improving. And you cannot reject an HMW without a metric to reject it against.
 

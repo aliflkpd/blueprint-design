@@ -1,6 +1,6 @@
 ---
 name: blueprint-design
-description: Use whenever the user is designing a product or feature from zero and needs a systematic way to generate hypotheses, converge them into concrete prototypes, and validate which ones the business actually needs, not only for a case study or take-home assignment (though those still trigger it too, as a compressed instance of the same process). Trigger this any time the user shares a design brief, a case study document, a take-home design test, or asks to work through personas, HMW (How Might We) statements, problem framing, prioritization (P0-P3), success metrics, a PRD or product requirements document, functional and non-functional requirements, acceptance criteria, or a design decision log, even if they don't explicitly ask for a "process" or "methodology." Also use when the user wants to keep a living decision document alongside a FigJam board while designing, wants success metrics defined before ideation starts, wants HMWs or pain points validated for gaps before moving on, wants to generate multiple solution hypotheses before committing to one, wants solution concepts turned into written requirements before any screen work starts, needs to settle a design system (adopt an existing one, build a new one, or get a recommendation) before hi-fi begins, needs to prep decisions or prototypes for a real stakeholder discussion and validation, or is deciding on UI interaction patterns and should ground the decision in real references (Mobbin flow and screen search, Lazyweb, WebSearch) instead of guessing from memory. Push toward this skill even for what looks like "just a quick brainstorm" on a design brief, since good product design is judged on process rigor and validated reasoning, not just final screens. Keep using it through hi-fi execution and the final presentation or stakeholder deck: auditing whether the UI's terminology reads like the real domain (professional vs consumer), reversing decisions that no longer serve the core job, and producing a cohesive, non-AI-slop deliverable that traces every slide back to a requirement or a validated decision.
+description: Use whenever the user is designing a product or feature from zero and needs a systematic way to generate hypotheses, converge them into concrete prototypes, and validate which ones the business actually needs, not only for a case study or take-home assignment (though those still trigger it too, as a compressed instance of the same process). Trigger this any time the user shares a design brief (including ranking the biggest problems of an existing page, labeling assumptions by source, field interviews and regulation research, and drawing customer journeys before the user flow), a case study document, a take-home design test, or asks to work through personas, HMW (How Might We) statements, problem framing, prioritization (P0-P3), success metrics, a PRD or product requirements document, functional and non-functional requirements, acceptance criteria, or a design decision log, even if they don't explicitly ask for a "process" or "methodology." Also use when the user wants to keep a living decision document alongside a FigJam board while designing, wants success metrics defined before ideation starts, wants HMWs or pain points validated for gaps before moving on, wants to generate multiple solution hypotheses before committing to one, wants solution concepts turned into written requirements before any screen work starts, needs to settle a design system (adopt an existing one, build a new one, or get a recommendation) before hi-fi begins, needs to prep decisions or prototypes for a real stakeholder discussion and validation, or is deciding on UI interaction patterns and should ground the decision in real references (Mobbin flow and screen search, Lazyweb, WebSearch) instead of guessing from memory. Push toward this skill even for what looks like "just a quick brainstorm" on a design brief, since good product design is judged on process rigor and validated reasoning, not just final screens. Keep using it through hi-fi execution and the final presentation or stakeholder deck: auditing whether the UI's terminology reads like the real domain (professional vs consumer), reversing decisions that no longer serve the core job, and producing a cohesive, non-AI-slop deliverable that traces every slide back to a requirement or a validated decision.
 ---
 
 # Blueprint Design
@@ -22,10 +22,17 @@ The sequence matters more than any single phase, and three orderings in it are n
 3. **Success metrics come before HMW**, because metrics are what let you reject an HMW. Ideating first and measuring later means every HMW looks equally valid, and the priority pass has nothing to sort against. This matches standard practice: the Define stage produces problem statement, metrics, and constraints together, and all of it lands before ideation.
 
 ```
-brief → personas → problems → metrics → HMW → priority → solution concepts
-  → reference scan 1 (flows then screens) → PRD
-  → reference scan 2 (pages per requirement) → user flow → design system → hi-fi → deck
+brief + deliverables → assumptions with sources → research → personas → problems (ranked)
+  → metrics → HMW → priority → solution concepts → reference scan 1 (flows then screens)
+  → PRD (only when the brief or the readers need one) → reference scan 2 (pages per requirement)
+  → customer journeys → user flow → design system → hi-fi in every required state
+  → audit and annotations → deck
 ```
+
+Two more rules sit on top of the order, both learned the hard way on a real take-home test:
+
+1. **The brief decides the deliverables.** Everything the brief does not ask for is a candidate to cut, including the PRD. Rigor shows in the reasoning, not in the volume of artifacts.
+2. **Journeys come before the user flow, and the user flow comes last.** Draw how each type of user moves through the real situation first, then merge every lane into one flow.
 
 Note the one thing that is *not* reordered: the raw inventory of what the brief claims is broken still happens first, in Phase 0. That is reading comprehension and needs no persona. What moves after the persona is the **numbered problem list**, because that one has to name whose problem each line is.
 
@@ -33,7 +40,7 @@ Note the one thing that is *not* reordered: the raw inventory of what the brief 
 
 1. **A living markdown decision document** (e.g. `<project-name>.md` in the working directory). Update it immediately after every decision, not in a batch at the end. It should read as a chronological record of what was decided, why, and what's still open, not a polished summary. If the user later says "wait, are we sure about X," this file is what lets you answer without re-deriving everything.
 2. **A FigJam board** that visually documents the same decisions, built up section by section as the process below progresses. Business stakeholders (and case study graders) respond to seeing structured visual thinking, not just a wall of text.
-3. **The PRD** (Phase 10), which arrives later than the other two but then becomes the reference the screens are built and audited against. The living doc records why a decision was made, the PRD records what must therefore be true of the product.
+3. **The PRD** (Phase 10, only when the brief or its readers need one), which arrives later than the other two but then becomes the reference the screens are built and audited against. The living doc records why a decision was made, the PRD records what must therefore be true of the product.
 
 Keep them in sync. When a decision changes (see "Reopening decisions" below), update all of them immediately, don't let one drift stale.
 
@@ -71,7 +78,9 @@ Same logic inside each file. FigJam sections run `01 Personas`, `02 Problems`, `
 
 Read the brief fully before asking anything. If the user says they're not from the domain the brief is about (finance, healthcare, logistics, whatever), do not assume they know the jargon. Explain domain terms with plain analogies before using them in later discussion, and check they're following before moving on. A user who doesn't feel lost is a user who can actually validate your decisions instead of rubber-stamping them.
 
-While reading, keep a raw inventory of everything the brief *claims* is broken, in its own words. This is reading comprehension, not analysis, so it needs no persona and it is not yet the numbered problem list. It becomes the raw material for Phase 4, where each claim either finds an owner or gets dropped. The output of this phase is a shared understanding, not a document.
+While reading, keep a raw inventory of everything the brief *claims* is broken, in its own words. This is reading comprehension, not analysis, so it needs no persona and it is not yet the numbered problem list. It becomes the raw material for Phase 4, where each claim either finds an owner or gets dropped. Also list, word for word, what the brief asks you to hand in: number of screens, which states or conditions must be shown, documents, page limits, presentation length and its agenda. This list is the scope. Anything you later want to add that is not on it gets written down as a candidate and cut unless the user decides to keep it, and every cut is recorded in the living doc with the reason. On a real test, a 19-page PRD and a dozen extra features were trimmed back once checked against this list, and the result got stronger, not weaker.
+
+The output of this phase is a shared understanding plus the deliverable list, not a long document.
 
 ## Phase 1: Lock explicit assumptions before designing anything
 
@@ -94,9 +103,28 @@ Not every gap carries the same risk, so don't log them all the same way. Tag eac
 
 Class 4 is the one that silently turns into "a promise the product never made" on a finished screen. Class 3 is the one that turns into scope creep.
 
+### Label where each answer came from, and how to confirm it
+
+Next to the class, every resolved gap carries a source label and one line on how it would be confirmed:
+
+1. **Known.** The brief, the product docs, or the client said so.
+2. **Interview.** Someone with field experience said so. Write who they are and how direct their knowledge is (someone who did the job is direct, a colleague from another team is second-hand), and say so when there is only one source and nobody cross-checked it.
+3. **Design decision.** Nobody knows, so you decided, with the reason.
+4. **Open assumption.** Still unanswered, and the screens show a marked placeholder where it matters.
+
+This becomes a table later: gap in the brief, the answer or assumption, its source, and how to confirm it. Reviewers trust a design far more when they can see which parts are known and which are bets. When the brief contact is unavailable or you choose not to depend on them, say so in the doc and fill every gap with a labeled assumption instead of waiting.
+
 ### Phase 1a: Research before assuming, especially for numbers
 
 If an assumption involves a number or an industry-standard pattern (fee rates, refresh intervals, calculation formulas, typical platform conventions), don't invent a plausible-sounding number. Use WebSearch to find what real products in that space actually do, and cite it. A user proposing a flat number across categories that don't behave the same way in reality (e.g. one fee rate for wildly different asset classes) is a signal to research rather than agree by default — push back gently, research, and bring back a differentiated, cited answer.
+
+Research has three sources, and each gets recorded with what it can and cannot prove:
+
+1. **Field interviews.** Even one person who has done the job changes the design. Record their role, how close they are to the job you are designing, and what they said, kept anonymous if needed.
+2. **Rules and regulations from the official text.** When the domain is regulated (banking, health, accessibility), read the regulation itself and cite the article, not a blog summary of it. A design rule backed by a cited article (for example, a priority queue that the regulator requires) is much harder to argue with.
+3. **How others do it.** Competitors, vendors, public procedures. Vendor material is promotion, label it as such.
+
+Record what you searched for and did not find, too ("no public bank procedure found for this"). A documented "not found" turns a guess into an honest design decision and tells the reviewer where the evidence ends.
 
 ## Phase 2: Confirm hard constraints explicitly, don't infer them
 
@@ -121,6 +149,10 @@ Each numbered problem must name whose problem it is. A line that cannot name a p
 Number them, because every metric, HMW, requirement, and slide from here on points back to one of these numbers. An artifact that traces to no numbered problem is a gap in this list.
 
 Separate what the brief actually states from what you are inferring. Inferred problems are allowed, they just get labelled as inferred so nobody mistakes them for requirements later.
+
+### Rank the problems, don't just list them
+
+When the deliverable asks for a diagnosis (often "the biggest problems with the current page"), rank the top problems with criteria you write down, for example how often it happens, what each occurrence costs, and whether the user can still finish the task. Put the comparison in a table on the board. Then say which ranking rests on the weakest evidence and what would swap the order if it turned out wrong. Candidate problems that were tested and rejected (because the evidence was too thin) get recorded too, so the reviewer sees they were considered.
 
 **Variant: merged problem list.** The default above is one problem per persona, because a framed problem needs an owner. But when the deliverable is scoped tight enough that a per-persona split would read as redundant, or you're matching an existing reference or precedent that already merges them, a single numbered list mixing personas together is an acceptable substitute, still numbered for the same downstream traceability. Each line should still be groundable in a persona's pain point and a brief-based fact even if it isn't labelled by name on every line. Record which mode is in effect in the living doc so it's not ambiguous later.
 
@@ -197,7 +229,9 @@ Inferred notes can still be useful, but they can't be cited as "what real produc
 
 If the platform assumption from Phase 2 turns out to be wrong or incomplete partway through, don't just swap the decision, re-gather references for the corrected platform. Patterns that make sense on mobile (accordions to save vertical space, full-page navigation) often aren't the best answer on desktop (where split-view / master-detail panels become viable), and vice versa. Keep the old research in the living doc marked as parked, not deleted, in case it's useful later (e.g. a future mobile version).
 
-## Phase 10: Turn the solution concepts into a PRD before any screen work
+## Phase 10: Turn the solution concepts into a PRD before any screen work, when a PRD is needed
+
+First check the deliverable list from Phase 0. If the brief does not ask for a PRD and the readers are reviewers rather than product or engineering, keep it short (two pages at most) or skip it, and let the requirements live as decisions in the living doc, on the board, and as annotations on the screens. On a real test the PRD was written, cut to two pages, moved onto the board, and finally removed because the brief never asked for it, while the requirement thinking stayed in the decisions and annotations. The thinking below still applies either way; only the document is optional.
 
 HMWs investigate. Solution concepts diverge into several candidate ideas. Neither is a requirement. A requirement is the missing middle: not a question, not a measure, not yet a UI decision, but a statement of what must be true of the thing you're about to design. Write it down before designing, or the screens become the only record of what was decided and nobody can audit them later.
 
@@ -277,7 +311,7 @@ This doesn't change how the PRD is organized. Feature areas stay grouped by func
 
 ### Where the PRD lives
 
-Not in FigJam. Board is for thinking, the PRD is a specification.
+Prefer not to put it in FigJam, since the board is for thinking and the PRD is a specification. The exception is a short PRD that reviewers should read next to the board, as its own clearly labeled section.
 
 1. **Figma** when the PRD needs to read as an equal to the screens and be reviewed alongside them. Build it as document pages, 680 × 992 maximum with 42 padding on all four sides, giving a 596-wide content column. Make the requirement block a real component with dynamic properties (ID, priority, statement, traces, acceptance, dropped) rather than copy-pasted text layers, so a format change propagates instead of being redone per requirement.
 2. **Google Docs** when the readers are product or engineering. Commenting, suggestion mode, and version history are the point, and heading structure gives you navigation for free.
@@ -292,7 +326,11 @@ The question changes shape between the two scans. Scan one asked "how do product
 
 Work requirement by requirement through the P0s and P1s rather than by feature area, and note which requirement each reference supports so the citation survives into the deck. Keep the Measured, Observed, Inferred tags from Phase 9 on every note.
 
-## Phase 12: Only now, user flow
+## Phase 12: Customer journeys first, then the user flow
+
+Before the flow, draw the journeys: one lane per type of user (for example individual, business, and priority customers), each as about six steps from arriving to finishing, with a simple illustration per step and a thumbnail of your screen at the steps where the user actually touches it. Journeys show the real situation around the product, including what happens before and after the screen, and they are where questions like "does this step happen at the door or at the desk" get settled.
+
+Only then draw the user flow, and treat it as the last step of the discovery work: one flow that merges every journey lane, covering every condition the brief requires (the normal case, the interruption, the failure, the empty state). A flow drawn before the journeys tends to describe one ideal user and miss the others.
 
 Don't invent the sequence here, the PRD's key journeys already fixed it. This phase expands those journeys into the actual flow: the branches, the error and empty paths, the default states, and every per-item interaction question the PRD explicitly left open (default sort order, what updates when a filter changes, what's visible at each information density layer). By now you have the references and the requirements to reason from instead of guessing in a vacuum.
 
@@ -310,6 +348,8 @@ This phase is a question first, not a task. Ask the user which of three situatio
 2. **They want a new one.** Build the foundations only, and only what the flow actually needs: type scale, spacing scale, color tokens including semantic ones, grid and breakpoints, then the components the flow calls for. Nothing speculative. A component nobody's flow uses is dead weight you'll maintain forever.
 3. **They want a recommendation.** Then suggest one, but ground it the way the reference scans ground interaction patterns, in what real products in this domain use, not in what's fashionable. Name the tradeoff (an off-the-shelf system is faster and looks generic, a bespoke one is slower and carries the domain's character) and let them choose. If the deliverable's job is to look like a real product in a specialized field, a recognizable off-the-shelf look works against that.
 
+When you build, build it for real: color variables and text styles first, then components with properties (labels, icons, states as variants), and the screens assembled from instances rather than drawn shapes. Group components by job (Customer, Action, Input, Queue, Navigation, Feedback, or whatever fits the domain), each in a small card with a preview, the name, a one-line description, and its variants. After any change to a component, check that no instance still carries old overrides of fills, strokes, text, or icons. Keep the file in a small set of pages, for example Cover, Design System, Screens, and Graveyard, and copy screens into the Graveyard before a big change so earlier versions can be shown or restored.
+
 Either way, before moving on: the system lives in the Figma Design file (it's construction, not thinking, so it does not go on the board), the tokens have semantic names rather than literal ones, and every component the flow needs exists. Record which of the three paths was taken and why in the living doc, because it explains a lot about how the screens look later.
 
 ## Phase 14: Hi-fi execution, then a domain-authenticity audit
@@ -320,6 +360,12 @@ Build the screens carrying every decision forward, then stop and audit them agai
 2. **Audit for domain authenticity (the highest-leverage check).** The terms and units you reach for by default are usually the *consumer* version of the product. For a specialized audience (institutional finance, clinical, legal, logistics), that reads as amateur even when the layout is clean. After the first hi-fi pass, run a critical audit per area, grounded in real domain-authoritative sources (professional platforms and standards, not consumer apps): does a real professional call it this? Is this the unit they actually use? Is this field a real input, or decorative metadata? Reverse the ones that are wrong and mark them superseded (see "Reopening decisions").
 
 Watch for these recurring tells, all real findings from practice: a label from the consumer version of an instrument; a unit that only exists in the retail product; a decorative status badge that isn't a calculation input; a headline that leads with the wrong number for the user's actual job (e.g. leading a risk/ops view with performance P&L instead of exposure). Also cut fields that look "complete" but don't serve the core job, an identifier or metric that only matters on a screen you aren't designing is clutter, not thoroughness.
+
+### Show every state the brief asks for, then annotate
+
+If the brief asks for a few main screens shown in several conditions, deliver exactly that: one main screen, copied into each required condition, in its own section labeled as the answer to the brief. Put the variations per user type after it, named `Type [State]` (for example `Business [Failed: ID mismatch]`), so a reviewer can find any state by name.
+
+Then annotate the file itself: arrows from the button that triggers a change to the screen it leads to, and short notes on the decisions a reviewer would question (why a step happens at the desk and not at the door, why a check is a single yes or no). The file should explain itself without the presenter in the room.
 
 ### Delivery Gate, before hi-fi counts as done
 
@@ -362,6 +408,7 @@ Treat it as a design artifact, not a writeup.
   - Personas earn their slide with a real **pain point + a concrete mini-spec** (the specific facts that make the two designs differ), not adjectives.
   - Put the **method on the flow slide** (how the flow was derived: problems → personas → metrics → HMW → affinity → prioritization → PRD) with a link to the board, so the process is visible, not merely asserted.
   - Show **one real requirement block** rather than describing that a PRD exists. A single FR block with its trace, acceptance criteria, and dropped alternative proves the rigor in one glance, where a sentence claiming "we wrote requirements" proves nothing.
+- **A structure that worked on a real test**: cover with buttons linking to the board, the design file, and any PRD; diagnosis (the ranked problems); discovery in short; process and the decisions behind it; results with large screen images; design notes; an assumptions slide (gap, answer, source, how to confirm); "if I had more time and research access" (the next research and the metrics to watch); sources, limits, and links. Write in the first person singular ("I decided"), not "we", when it is your own work, and keep every slide short.
 - **Coverage check**: keep an explicit requirement→slide table so every requirement maps to at least one slide, and no slide is off-brief. Once Phase 10 exists this table is nearly free, the requirement IDs are already written and already traced, so the check becomes a join rather than a re-reading of the brief.
 
 ## Reopening decisions
