@@ -86,7 +86,14 @@ The output of this phase is a shared understanding plus the deliverable list, no
 
 Briefs are full of gaps: things they don't specify (data sources, scope boundaries, currencies, refresh rates, platform, fee structures, whatever the domain calls for). The instinct is to silently fill these gaps with a plausible guess. Don't. Each gap is a real decision point, and you are partly being evaluated on whether you can identify and reason through them, not on whether you guessed what the author intended.
 
-For each gap:
+Start by listing the gaps before any design work: read the brief and write down everything it does not say (who the user really is, how bad the problem is today, which scope, which platform). Only then close them, one by one.
+
+For each gap, first ask: **can I reach users, the client, or another stakeholder?**
+
+- **Yes, validate.** Ask the client or stakeholder, interview someone who does the job, or watch them work. A validated gap becomes a fact (source label Known or Interview below). Always prefer this when access exists, even a single short conversation.
+- **No, assume.** When there is no access (a take-home test, a closed brief, no time), write an assumption with the best guess, the reason, and how it would be confirmed later, and keep it visibly marked wherever it shows up on a screen.
+
+Then:
 1. State what the brief actually says (quote it if it helps).
 2. Propose an assumption with a reason grounded in the brief's own language, not a generic "best practice" hand-wave.
 3. Get the user's confirmation, or research it (see Phase 1a) if it's the kind of thing that has a real-world standard.
@@ -125,6 +132,13 @@ Research has three sources, and each gets recorded with what it can and cannot p
 3. **How others do it.** Competitors, vendors, public procedures. Vendor material is promotion, label it as such.
 
 Record what you searched for and did not find, too ("no public bank procedure found for this"). A documented "not found" turns a guess into an honest design decision and tells the reviewer where the evidence ends.
+
+**When desk research is unclear or contradicts itself, go to the users.** Desk research shows what people say in public, not what they do. If the results are thin, conflicting, or not specific enough to decide on, and you can reach users, run one of these before deciding:
+
+1. **User interview.** Ask about the last time it actually happened ("walk me through yesterday's last order"), not what they think or would like.
+2. **Direct observation.** Sit next to them while they do the job, even for an hour, and note what they actually do, including workarounds they never mention.
+
+Example: a café says orders are slow. Desk research suggests a faster checkout. One hour of watching shows staff retyping every app order into the till, so the real problem is the missing integration, not the checkout. Log what you learned with the Interview source label and who it came from. If you cannot reach users, keep the item as an open assumption and say which interview or observation would settle it.
 
 ## Phase 2: Confirm hard constraints explicitly, don't infer them
 

@@ -11,7 +11,7 @@ The core idea: **good product design is judged on the visible thinking, not just
 When triggered, Claude will work through a design brief in phases instead of jumping straight to screens:
 
 1. Explain the brief in the user's terms, and list exactly which deliverables it asks for, so anything extra is a conscious choice
-2. Lock explicit assumptions before designing, each labeled by source (known, interview, design decision, open) with how to confirm it
+2. List the gaps in the brief first, then close each one: validate with users or stakeholders when you can reach them, otherwise write a labeled assumption (known, interview, design decision, open) with how to confirm it. When desk research is unclear, run a user interview or direct observation before deciding
 3. Research with three kinds of sources, field interviews, the official text of rules and regulations, and how others do it, and record what was searched and not found
 4. Confirm hard constraints (platform, format, language) explicitly rather than inferring them
 5. Build personas grounded in the brief, with first-person pain points
