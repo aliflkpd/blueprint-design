@@ -27,6 +27,7 @@ When triggered, the AI works through a design brief in phases instead of jumping
 15. Settle the design system and build it for real (variables, text styles, components, screens from instances)
 16. Build the hi-fi screens in every state the brief requires, annotate the file, then audit the terminology against the real domain
 17. Present the deck as a product review, with a slide that separates what is known from what is assumed
+18. Hold every design to the quality rules in `references/design-quality.md`, covering WCAG 2.2 AA (computed contrast table, darker text variants for light or yellow brands, focus and input states, target sizes, error copy, reflow), the Laws of UX as concrete screen decisions, practical lessons from the Design Thinker course material (60:30:10 color, 4-based spacing, type scale, visual hierarchy, honest persuasion, no dark patterns), and an anti AI slop checklist, then report a pass, fix or not-checked line for each gate item
 
 Three orderings in there are non-obvious and deliberate: personas come before problem framing, personas come before metrics, and metrics come before HMW. A framed problem is a problem belonging to someone, so framing first produces complaints nobody owns. You cannot say what "better" means before you know whose job you are improving. And you cannot reject an HMW without a metric to reject it against.
 

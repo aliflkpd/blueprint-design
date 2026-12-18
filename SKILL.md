@@ -9,9 +9,10 @@ description: >-
   metrics before ideation, HMW with a coverage check, P0-P3 priority, solution
   concepts, reference scans (inspiration sites, Mobbin, Lazyweb), requirements or a
   PRD, customer journeys before the user flow, a real design system, hi-fi screens in
-  every state, and a product review deck. Keeps a living decision doc so every screen
-  traces back to a requirement, assumption or reference. Use it even for a quick
-  brainstorm on a brief.
+  every state, and a product review deck. Every design passes a quality gate (WCAG 2.2
+  AA contrast and states, Laws of UX, anti AI slop). Keeps a living decision doc so
+  every screen traces back to a requirement, assumption or reference. Use it even for
+  a quick brainstorm on a brief.
 ---
 
 # Blueprint Design
@@ -40,10 +41,11 @@ brief + deliverables → assumptions with sources → research → personas → 
   → audit and annotations → deck
 ```
 
-Two more rules sit on top of the order, both learned the hard way on a real take-home test:
+Two more rules sit on top of the order, both learned the hard way on a real take-home test, plus one rule for everything visual:
 
 1. **The brief decides the deliverables.** Everything the brief does not ask for is a candidate to cut, including the PRD. Rigor shows in the reasoning, not in the volume of artifacts.
 2. **Journeys come before the user flow, and the user flow comes last.** Draw how each type of user moves through the real situation first, then merge every lane into one flow.
+3. **Every design follows the design quality rules.** Whenever you create anything visual (design system, screen, flow, prototype, deck), apply `references/design-quality.md`: WCAG 2.2 AA, the Laws of UX, the lessons from the Design Thinker course material, and the anti AI slop checklist. Read it before Phase 13 and run its gate before handoff. These rules are checks with numbers, so report the results instead of claiming them.
 
 Note the one thing that is *not* reordered: the raw inventory of what the brief claims is broken still happens first, in Phase 0. That is reading comprehension and needs no persona. What moves after the persona is the **numbered problem list**, because that one has to name whose problem each line is.
 
@@ -375,6 +377,13 @@ This phase is a question first, not a task. Ask the user which of three situatio
 
 When you build, build it for real: color variables and text styles first, then components with properties (labels, icons, states as variants), and the screens assembled from instances rather than drawn shapes. Group components by job (Customer, Action, Input, Queue, Navigation, Feedback, or whatever fits the domain), each in a small card with a preview, the name, a one-line description, and its variants. After any change to a component, check that no instance still carries old overrides of fills, strokes, text, or icons. Keep the file in a small set of pages, for example Cover, Design System, Screens, and Graveyard, and copy screens into the Graveyard before a big change so earlier versions can be shown or restored.
 
+Whichever path, the system must pass the color and type rules in `references/design-quality.md` before any screen uses it:
+
+1. Build a contrast table. Every text token against every surface it can sit on, with the computed ratio (4.5:1 for body text, 3:1 for large text and for borders, focus rings and meaningful icons). Screens may only use pairs that pass.
+2. Brand colors that fail as text get a darker on-surface variant for text, strokes and icons, and the bright value stays for fills. Light or yellow brands carry dark text, never white.
+3. Status colors stay clearly apart from the brand color (a yellow brand next to an amber warning reads as one signal), and no state relies on color alone.
+4. Spacing on a 4-based scale, at most two typefaces, a type scale saved as text styles, and a focus variant on every interactive component.
+
 Either way, before moving on: the system lives in the Figma Design file (it's construction, not thinking, so it does not go on the board), the tokens have semantic names rather than literal ones, and every component the flow needs exists. Record which of the three paths was taken and why in the living doc, because it explains a lot about how the screens look later.
 
 ## Phase 14: Hi-fi execution, then a domain-authenticity audit
@@ -407,6 +416,7 @@ Run this after the domain audit. Items 1 to 3 are gates: fix them before moving 
    2. No two components that do the same job. Search the design system before creating one (Phase 13).
 3. **States that exist beyond the happy path.** For each screen, check which of these apply and that each one is drawn: loading, empty, error, offline, processing (action in flight), blocked by a rule (insufficient balance, no permission), declined or failed, and the narrowest supported width. A screen with only its happy path is a gap in the flow, not a finished screen.
 4. **Why does this exist?** For every card, gradient, illustration, decorative icon, badge, shadow, glow, glass or blur effect, background pattern, and animation, answer in one line. Acceptable reasons: it groups related content, shows a status someone acts on, encodes a value, explains something words can't, or communicates state. If the only reason is that it looks finished, remove it.
+5. **Design quality gate.** Run section 5 of `references/design-quality.md` on every screen: contrast table, target sizes (24 by 24 minimum, 44 by 44 for touch), focus states, input states with visible labels, error copy that says how to fix it, reflow at the narrowest width, motion and timeouts, the Laws of UX check per screen (one focal point, number of choices at the decision point, primary action position, feedback within 400ms), tokens only, the dark pattern check, and the anti AI slop pass. Items 1 to 3 and the contrast and dark pattern checks are gates.
 
 When the gate is done, write a short report in the living doc: what was checked and passed, what was checked and fixed, and what was not checked (for example, "offline state not drawn, no requirement yet"). A report that says everything passed with nothing skipped is suspicious. The "not checked" line is the useful one.
 
@@ -425,7 +435,7 @@ Only now, with the screens finished, build the deck. It draws on everything upst
 Treat it as a design artifact, not a writeup.
 
 - **Medium**: pick a tool the user can edit and export cleanly (a native slides/design tool). If a first attempt can't export reliably or isn't customisable (e.g. a one-off HTML artifact that looks good but won't produce a clean PDF), switch mediums rather than patching, don't ship something the user can't own.
-- **Cohesion with the product**: reuse the product's own typography and color in the deck so the two read as one system. Place real exported screens (kept in sync with the design), not redrawn mockups, and re-export whenever a screen changes.
+- **Cohesion with the product**: reuse the product's own typography and color in the deck so the two read as one system, and hold the slides to the same contrast table and anti slop checklist as the screens (`references/design-quality.md`). When the brand color changes, recolor the deck too and re-export every screenshot in it. Place real exported screens (kept in sync with the design), not redrawn mockups, and re-export whenever a screen changes.
 - **Copy standards this audience notices** (mirror the user's own writing rules): no em-dashes as connectors; no uppercase dot-chain buzzword tags (rewrite as a plain sentence); human phrasing over consultant-speak; numbered lists, not dash bullets. Read every line back and ask "would a real person write this?"
 - **Content framings that land** (each is a real fix that beat its first draft):
   - Present a formula as a shared **spine + per-case additions**, not one deceptively simple line. It's more honest and shows domain depth.
