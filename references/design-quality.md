@@ -265,24 +265,25 @@ Each item is a fail if found in the file.
 Run every item, then report each as passed, fixed or not checked, with the reason. A report with nothing in "not checked" needs a second look.
 
 1. Contrast table. Every text and surface token pair with its ratio, plus every non-text component at 3:1. Fails are fixed or listed.
-2. Brand color check. Each brand color marked as safe for text, or given a darker on-surface variant.
-3. Color independence. Every status, error, link and chart readable without color.
-4. Target sizes. Every tappable element is at least 24 by 24, with touch targets designed to 44 by 44. List any exceptions.
-5. Focus. Every interactive component has a focus variant. Sticky bars and sheets do not cover focus. Tab order annotated on forms and dialogs.
-6. States. Each screen shows the states that apply, among loading, empty, error, offline, processing, blocked, failed, success and narrowest width.
-7. Input states. Every field has default, focused, filled, disabled and error variants, and a visible label.
-8. Error copy. Every error says what happened and how to fix it, next to the field, with text and icon.
-9. Reflow and zoom. Narrowest width drawn, text containers grow at 200%, no fixed-height text boxes.
-10. Motion. Every animation has a purpose and a reduced-motion version. No flashing. Auto-moving content can be paused.
-11. Time limits and authentication. Any timeout can be extended. Login allows paste, password managers or a no-memory option.
-12. Laws of UX per screen. Name the one focal point (Von Restorff), the number of choices at the decision point (Hick's), the primary action position (Fitts's) and the feedback timing (Doherty).
-13. Hierarchy. Squint or blur test passes, one primary button per view, two to four font sizes per section.
-14. Tokens. No raw values. Every color, space, radius, type style and shadow resolves to a token. Instances carry no stale overrides.
-15. Grid and spacing. Layouts sit on the defined grid, spacing uses the 4-based scale, and inside-group gaps are smaller than between-group gaps.
-16. 60:30:10 check. The accent is reserved for the action and the key emphasis, not spread across the screen.
-17. Dark pattern check. No sneaking, misdirection or obstruction. Decline options are neutral and as visible as accept. Cancel is as easy as sign-up. Prices are complete from the first view.
-18. Persuasion honesty. Every scarcity number, timer, strike price, rating and testimonial is real and sourced, or removed.
-19. Content. No lorem ipsum, no placeholder names, no invented facts. Sample data labeled.
-20. Anti slop pass. Section 4 run on every screen and slide, with the count of decorative badges, glows and extra accent colors at zero.
-21. Purpose check. Each screen answers "does this help the user finish the job?" in one line, tied to its requirement.
-22. Deck check in Phase 15. Slides reuse the product tokens, pass the same contrast table, and carry no em dashes, dash bullets or buzzword tags.
+2. Rendered contrast audit. The token table is not enough, because icons, overrides and hard-coded colors slip past it. After any color change, walk every visible text and icon node on every screen, component and slide (instances included), compute its color against the background it actually sits on, and fix every fail at the main component. A white icon left inside a yellow button is the typical miss.
+3. Brand color check. Each brand color marked as safe for text, or given a darker on-surface variant.
+4. Color independence. Every status, error, link and chart readable without color.
+5. Target sizes. Every tappable element is at least 24 by 24, with touch targets designed to 44 by 44. List any exceptions.
+6. Focus. Every interactive component has a focus variant. Sticky bars and sheets do not cover focus. Tab order annotated on forms and dialogs.
+7. States. Each screen shows the states that apply, among loading, empty, error, offline, processing, blocked, failed, success and narrowest width.
+8. Input states. Every field has default, focused, filled, disabled and error variants, and a visible label.
+9. Error copy. Every error says what happened and how to fix it, next to the field, with text and icon.
+10. Reflow and zoom. Narrowest width drawn, text containers grow at 200%, no fixed-height text boxes.
+11. Motion. Every animation has a purpose and a reduced-motion version. No flashing. Auto-moving content can be paused.
+12. Time limits and authentication. Any timeout can be extended. Login allows paste, password managers or a no-memory option.
+13. Laws of UX per screen. Name the one focal point (Von Restorff), the number of choices at the decision point (Hick's), the primary action position (Fitts's) and the feedback timing (Doherty).
+14. Hierarchy. Squint or blur test passes, one primary button per view, two to four font sizes per section.
+15. Tokens. No raw values. Every color, space, radius, type style and shadow resolves to a token. Instances carry no stale overrides.
+16. Grid and spacing. Layouts sit on the defined grid, spacing uses the 4-based scale, and inside-group gaps are smaller than between-group gaps.
+17. 60:30:10 check. The accent is reserved for the action and the key emphasis, not spread across the screen.
+18. Dark pattern check. No sneaking, misdirection or obstruction. Decline options are neutral and as visible as accept. Cancel is as easy as sign-up. Prices are complete from the first view.
+19. Persuasion honesty. Every scarcity number, timer, strike price, rating and testimonial is real and sourced, or removed.
+20. Content. No lorem ipsum, no placeholder names, no invented facts. Sample data labeled.
+21. Anti slop pass. Section 4 run on every screen and slide, with the count of decorative badges, glows and extra accent colors at zero.
+22. Purpose check. Each screen answers "does this help the user finish the job?" in one line, tied to its requirement.
+23. Deck check in Phase 15. Slides reuse the product tokens, pass the same contrast table, and carry no em dashes, dash bullets or buzzword tags.
