@@ -29,6 +29,7 @@ Verify in Figma with a contrast plugin, the Variables panel and the prototype, o
 2. Reflow (1.4.10, AA). Content works at 320 CSS px wide without horizontal scrolling, except for maps, data tables and similar two-dimensional content. Draw the narrowest supported width.
 3. Text spacing (1.4.12, AA). Layouts survive line height 1.5x, paragraph spacing 2x, letter spacing 0.12em and word spacing 0.16em. Leave room in buttons, chips and table cells for this.
 4. Do not use images of text for anything a user must read (1.4.5, AA). Logos are the exception.
+5. Typography for readability. WCAG sets no minimum font size, so hold a practical floor. Body text 16px on web and mobile content, 14px only for dense desktop tools, captions and labels no smaller than 12px, line height around 1.4 to 1.5 for body. Every text style passes the contrast table at its size, and a size only counts as large text (3:1) at 24px regular or about 19px bold.
 
 ### Structure and labels
 
@@ -259,6 +260,9 @@ Each item is a fail if found in the file.
 18. Copy with em dashes, buzzwords, or uppercase dot-chained tags. Plain sentences only.
 19. Happy path only. Missing empty, loading, error and edge states.
 20. Mixed icon styles, mixed illustration styles, or more than two typefaces.
+21. Boxed warning containers. A failure or warning is text with an icon next to its source, and its actions sit in the action bar, not inside a colored box.
+22. Lines under every row. A line separates sections, once per section.
+23. Usage essays in the design system. Swatches and text styles show name and value, components get one short English line, not paragraphs about why a color exists.
 
 ## 5. Gate before handoff
 

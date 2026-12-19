@@ -24,7 +24,7 @@ When triggered, the AI works through a design brief in phases instead of jumping
 12. Write the requirements down before any screen work, as a PRD only when the brief or its readers need one
 13. Run the second reference scan, pages only, narrow and per-requirement
 14. Draw customer journeys per type of user, then merge them into the user flow as the last discovery step
-15. Settle the design system and build it for real (variables, text styles, components, screens from instances)
+15. Settle the design system and build it for real, in layers (`references/design-system.md`): foundations (primitive palette, semantic color variables, text styles, spacing and grid tokens), then atoms (Button, Icon, Input, Toggle, Status with properties and states as variants), then components grouped by job, then screens assembled only from instances, with an instance audit that reports zero stale overrides
 16. Build the hi-fi screens in every state the brief requires, annotate the file, then audit the terminology against the real domain
 17. Present the deck as a product review, with a slide that separates what is known from what is assumed
 18. Hold every design to the quality rules in `references/design-quality.md`, covering WCAG 2.2 AA (computed contrast table, darker text variants for light or yellow brands, focus and input states, target sizes, error copy, reflow), the Laws of UX as concrete screen decisions, practical lessons from the Design Thinker course material (60:30:10 color, 4-based spacing, type scale, visual hierarchy, honest persuasion, no dark patterns), and an anti AI slop checklist, then report a pass, fix or not-checked line for each gate item
