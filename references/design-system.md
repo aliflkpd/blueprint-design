@@ -28,7 +28,13 @@ Foundations are tokens and styles. Nothing on a screen uses a raw value.
 1. Spacing on a 4-based scale saved as variables. Radius, border width and elevation as tokens too.
 2. Desktop work starts at 1440 wide on a 12-column grid, mobile at 375 on 4 columns. Document the grid in the Foundations section.
 
+## 1b. Brand guideline
+
+After the foundations and before the atoms, write a short brand guideline page in the design file. One page per brand (the brief may invent two publishers for a rebrand test). It holds the logo or wordmark treatment, colour roles (which token is the action colour, which is the reward colour, which are status), type, icon style and stroke, corner and depth character, tone of copy with two or three example lines, and a short do and don't list. Every choice cites the reference from the board or the requirement behind it, so the guideline is argued, not asserted. It states values and names only, not essays.
+
 ## 2. Atoms
+
+Icons come from the user's own icon library when one exists. Alif's is a Phosphor based Figma library named "Icons Design System" with some custom icons. Find an icon with `search_design_system` (entity component), import the component set with `importComponentSetByKeyAsync`, pick the variant (reg, bold, fill) and place instances. Only draw an icon when the library has none, and label it custom. Colour comes from variables, never from the instance.
 
 Atoms are the smallest components. They hold no other components except icons. Build them right after the foundations and bind every fill, stroke, text and radius to a token.
 
@@ -39,7 +45,9 @@ Atoms are the smallest components. They hold no other components except icons. B
 5. A ghost or text button must still look clickable, so it uses the brand text color and an icon, never plain gray text on white.
 6. Dividers are Line nodes set to fill width, with the stroke bound to a border variable. Never a thin rectangle. For a vertical divider, wrap a rotated Line in a fixed 1 px wide frame so auto layout places it.
 
-## 3. Components
+## 3. Components (only after the user picked the concepts in the wireframing round)
+
+Alif's rule: the design system pass stops at atoms. Build this layer after the wireframing session (Phase 13b in the main skill) picks the concepts, not before, and only the components the chosen concepts need.
 
 Components are built from atoms, grouped by job, for example Customer, Action, Input, Queue, Navigation, Feedback, or whatever groups fit the domain. Queue Row, Call Card, Customer Chip, Timer, Top Bar and Footer are typical examples.
 

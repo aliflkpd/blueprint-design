@@ -35,9 +35,12 @@ The sequence matters more than any single phase, and three orderings in it are n
 
 ```
 brief + deliverables → assumptions with sources → research → personas → problems (ranked)
-  → metrics → HMW → priority → solution concepts → reference scan 1 (flows then screens)
-  → PRD (only when the brief or the readers need one) → reference scan 2 (pages per requirement)
-  → customer journeys → user flow → design system → hi-fi in every required state
+  → metrics → HMW → priority → solution concepts
+  → reference scan (Mobbin + Lazyweb + web, shown as images on the board)
+  → PRD (only when the brief or the readers need one) → customer journeys → user flow
+  → design system base (visual elements, brand guideline, atoms)
+  → wireframes (5 concepts per screen deliverable) → THE USER PICKS THE CONCEPTS
+  → components from the chosen concepts → hi-fi in every required state
   → audit and annotations → deck
 ```
 
@@ -66,7 +69,7 @@ Keep them in sync. When a decision changes (see "Reopening decisions" below), up
 
 1. **FigJam** holds the foundations, problems, personas, metrics, HMWs, solution concepts, references, and the user flow.
 2. **The PRD** lives in Figma or Google Docs, not in FigJam. Figma when it needs to read alongside the screens; Google Docs when the readers are product or engineering, since it is easier to comment on and version there.
-3. **Figma Design** holds the design system and the hi-fi screens, and nothing else.
+3. **Figma Design** holds the design system, the wireframes (a page named Wireframes) and the hi-fi screens, and nothing else.
 4. **Figma Slides** holds the deck.
 
 The reason for keeping the PRD off the board: a board is where things are still being argued, and a specification is the opposite of that. Mixing them makes it unclear which parts are settled.
@@ -245,7 +248,11 @@ Scan in this order, it matters:
 
 1. **Flows first** (`search_flows` on Mobbin, matched to the platform confirmed in Phase 2). A flow gives you the sequence: what comes before a screen, what comes after, and what state things are in along the way. This is what grounds the key journeys you're about to write into the PRD, so the sequence is researched rather than invented at document-writing time.
 2. **Then screens** (`search_screens`). With the sequence in hand you can zoom into individual pages inside it. Do this second, because a page reference read without knowing what precedes or follows it tells you very little.
-3. **Lazyweb and WebSearch** alongside both, for visual references outside Mobbin's coverage and for written best-practice research.
+3. **Lazyweb, WebSearch and the open web**, always together with Mobbin, never instead of it. Run the same questions on Mobbin and Lazyweb (`lazyweb_research_screens`, `lazyweb_search_flows`, `lazyweb_research_sites` for web pages), then add whatever the open web has (product teardowns, case studies, vendor screenshots, competitor pages, dribbble style shots only as a last resort). One source alone gives one source's bias.
+
+**Enough references.** Per screen deliverable and per requirement that needs a pattern, collect at least 8 screens from at least 2 sources, plus at least 2 flows when the requirement is a sequence. If a topic has fewer, say so on the board and say what you searched. Read every screen at original resolution (see the tool notes), never from a preview.
+
+**Output is images on the board, never links alone.** Each reference goes into the FigJam as an uploaded image with a caption (app, what it shows) and an Observed, Measured or Inferred note, grouped by the question it answers. Keep the source URL in the caption or the living doc as well, but a link without the picture does not count as a reference. The board is what the wireframing session in Phase 13b is built from, so group references by screen deliverable.
 
 Anchoring is the risk to watch here, finding a pattern you like and quietly reverse-engineering requirements to justify it. The defense is that this scan's output is *candidates*, not decisions. You're widening the option set, not committing. The committing happens in the PRD.
 
@@ -350,7 +357,7 @@ Either way the priority label uses the same colour mapping as the HMW badges on 
 
 ## Phase 11: Second reference scan, pages only
 
-The PRD is now your base, and it already fixed the sequence. So this scan doesn't repeat the flow research, it goes narrow: page-level references for the individual requirements, using `search_screens` (and `search_sections` if any of the deliverable is a web marketing surface).
+The PRD is now your base, and it already fixed the sequence. So this scan doesn't repeat the flow research, it goes narrow: page-level references for the individual requirements, using `search_screens` on Mobbin and `lazyweb_research_screens` on Lazyweb (and `search_sections` or `lazyweb_research_sites` if any of the deliverable is a web marketing surface).
 
 The question changes shape between the two scans. Scan one asked "how do products in this space handle this class of problem." Scan two asks "FR-POS-07 needs a filter pattern for a monitoring view, what do real tools in this domain actually do." Narrow, per-requirement, and answerable, because the requirement already told you what the thing has to accomplish.
 
@@ -369,6 +376,14 @@ Work through every "not fixed here" line in the PRD and resolve it, then check n
 **Narrow flow lookups are allowed here, and only here.** The deferred items are sequence questions, and a page reference can't answer them: it can show you that an empty state exists, but not what triggered it, what the screen looked like immediately before, or where the user lands after. So pull specific flows (`search_flows`) for the branches, error paths, and empty states you're resolving. Keep it targeted to those, this is not a third full scan.
 
 ## Phase 13: Settle the design system before drawing a single screen
+
+**Scope rule from Alif, overrides everything below: "design system" means foundations and atoms only, in this order.**
+
+1. **Visual elements.** Colour primitives and semantic tokens, typography, spacing, radius, depth, icon stroke, grid, and the contrast table.
+2. **Brand guideline.** A short guide for the product or the invented publisher brands in the brief: logo or wordmark treatment, colour roles, type, icon style, corner and depth character, tone of copy, do and don't. It is built from the references scanned in Phase 9, not from taste alone, and each choice names the reference or requirement behind it.
+3. **Atoms.** Button, icon button, tab, status, coin or amount, input field, progress, divider, and the icons. Icons come from the user's own icon design system when they have one (Alif's is a Phosphor based library with some custom icons, published as a Figma library named "Icons Design System"): find them with `search_design_system`, import the component set, swap the instance, and keep the icon's own variants (reg, bold, fill). Draw an icon only when the library has no equivalent, and mark it as custom.
+
+Do not build molecules or organisms (headers, rows, cards, bars, empty states). Those wait until the wireframing session in Phase 13b picks the concepts, then they are built from the atoms.
 
 The flow tells you what screens exist. It doesn't tell you what they're made of. Starting hi-fi without a settled system means inventing spacing, type, and color decisions one screen at a time, and by screen six they contradict screen one. Settle it once, in one place.
 
@@ -390,9 +405,21 @@ Whichever path, the system must pass the color and type rules in `references/des
 
 Either way, before moving on: the system lives in the Figma Design file (it's construction, not thinking, so it does not go on the board), the tokens have semantic names rather than literal ones, and every component the flow needs exists. Record which of the three paths was taken and why in the living doc, because it explains a lot about how the screens look later.
 
-## Phase 14: Hi-fi execution, then a domain-authenticity audit
+## Phase 13b: Wireframes, five concepts per screen deliverable, the user decides
 
-Build the screens carrying every decision forward, then stop and audit them against the real domain before calling them done. Two parts:
+The design system base is done, so now decide the concept before any component or hi-fi screen exists. This is the one place in the process where the user, not the agent, makes the call.
+
+1. **Five concepts for every screen deliverable.** If the brief asks for a home page and a user profile page, draw five wireframes of the home page and five of the profile page, 10 in total. If it asks for four pages, that is 20. Name each concept in plain words (for example "Calm list", "Milestone path", "Ledger", "Hero card stack", "Tabs first").
+2. **Concepts must differ in structure, not in decoration.** Layout inside a block, information order where the brief allows it, how the reward or the key number is shown, how guidance is given. Five greyscale versions of one layout is a fail. Check every pair against the brief's rules (for example fixed block order) before drawing.
+3. **Each concept is grounded.** Under every wireframe, one line naming the references from the board it leans on (app and screen) and the requirement or HMW it serves. A concept with no reference and no requirement behind it gets cut or marked as a bet.
+4. **Low fidelity on purpose.** Greyscale, the design system's grid and spacing, real copy from the brief's sample content, atoms only where they help (buttons, tabs, inputs), no brand colour, no artwork. Show the main states that change the structure (empty, error) only when they decide between concepts.
+5. **Same concept across the pages when pages belong together.** Draw each concept as a direction across all the screen deliverables so the user can pick a whole direction or mix per page. Lay them out as one row per concept, one column per page.
+6. **Where they live.** Figma Design, a page named Wireframes, 360 by 800 frames on the grid. A short note per concept (idea, what it trades off, what it would cost to build).
+7. **Stop and hand over.** Post the link and a one line summary per concept, then wait. The user picks the concepts. Do not start components, hi-fi, variants or the prototype before that, and do not pick for them. If they pick concepts for the variants, record the choice and the reason in the living doc.
+
+## Phase 14: Components, hi-fi execution, then a domain-authenticity audit
+
+Start by building the components (headers, rows, cards, bars, empty states and so on) from the atoms, only for the chosen concepts, using `references/design-system.md` section 3. Then build the screens carrying every decision forward, then stop and audit them against the real domain before calling them done. Two parts:
 
 1. **Keep the thread.** Every field, column, label, and interaction on a screen should trace to a requirement ID from Phase 10, and through it to an assumption, a reference, or a priority. If you can't name the requirement, it's either scope creep or a gap in the PRD.
 2. **Audit for domain authenticity (the highest-leverage check).** The terms and units you reach for by default are usually the *consumer* version of the product. For a specialized audience (institutional finance, clinical, legal, logistics), that reads as amateur even when the layout is clean. After the first hi-fi pass, run a critical audit per area, grounded in real domain-authoritative sources (professional platforms and standards, not consumer apps): does a real professional call it this? Is this the unit they actually use? Is this field a real input, or decorative metadata? Reverse the ones that are wrong and mark them superseded (see "Reopening decisions").
