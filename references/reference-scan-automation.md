@@ -19,3 +19,6 @@ How to get 50+ reference screens onto the board as real images without flooding 
 4. Screenshot each new section and check that every card shows a picture (not a grey box), nothing overlaps, nothing is cut.
 
 Both tools can be driven from a Python script that speaks MCP over HTTP with the token Hermes already stored, so the notes and files never pass through the chat. Keep the manifest (file, label, note per image) in the project folder so a re-run or an edit is cheap.
+
+## Wireframes by script
+Twenty wireframes (5 concepts x 4 pages) are cheaper to keep consistent as one small library of drawing helpers (rect, text, pill, amount, header, pinned bar) plus one builder function per page that takes the concept number. Greyscale, brand-free, real sample copy. Rebuild a frame by name when a fix is needed instead of nudging shapes. After each batch, screenshot the frames, put the five concepts of one page side by side and check for wrapped titles, collisions and a missing pinned bar. Long titles wrap silently at a fixed text width, so size the text for the longest sample string. Mark the 800 line outside the frame, thin and light, so it does not look like a divider.
